@@ -18,7 +18,6 @@ The Sentence and Burst Layers are projected on the Transformation Layer at a lat
 
 See [Key Terms and Their Definitions](https://github.com/mulasik/wta/blob/main/README.md#key-terms-and-their-definitions) for detailed definitions of the terms *segments* and *bursts*.
 
-***
 # Classes
 
 ## ```class TS``` (@dataclass)
