@@ -39,17 +39,26 @@ This class also supports integration with an Action object (through to_action())
 
 ## class ActionFactory
 ## class Action
-## class TpsfFactory
-## class TSFactory
-## class TS (@dataclass)
-## class TextunitFactory
-## class Textunit (@dataclass)
-## class Spsf (@dataclass)
-## class ScopeClassifier
-## class SegmentFactory
-## class Segment (@dataclass)
-## class BurstFactory
-## class Burst (@dataclass)
-## class SentenceHistoryFactory
-## class SentenceHistory (@dataclass)
-## class OperationClassifier
+
+##  Transformation Layer
+
+### class TpsfFactory
+### class TSFactory
+### class TS (@dataclass)
+### class SegmentFactory
+### class Segment (@dataclass)
+
+##  Sentence Layer
+
+### class TextunitFactory
+### class Textunit (@dataclass)
+### class Spsf (@dataclass)
+### class ScopeClassifier
+### class SentenceHistoryFactory
+### class SentenceHistory (@dataclass)
+### class OperationClassifier
+
+## Burst Layer
+
+### class BurstFactory
+### class Burst (@dataclass)
