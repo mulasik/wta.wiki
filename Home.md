@@ -1,5 +1,5 @@
 # THEtool Documentation
-## Main Classes in the Processing Pipeline and Main Terms in the Theoretical Framework
+## Main Classes and Terms
 
 ### Preprocessing Step
 
