@@ -125,7 +125,7 @@ There are 7 primary types of actions:
 
 **Constructor Parameters for ```class KeyboardAction```:**
 
-* ```class Action``` parameters
+* ```class Action``` constructor parameters
 * ```keyname (str)```: Name of the key that triggered the action.
 * ```starttime (float)```: Time when the key press started (in seconds).
 * ```endtime (float)```: Time when the key press ended (in seconds).
@@ -134,10 +134,10 @@ There are 7 primary types of actions:
 
 **Constructor Parameters for ```class Replacement```:**
 
-* ```class Action``` parameters
+* ```class Action``` constructor parameters
 * ```rplcmt_endpos (int)```: End position of the replaced segment.
 * ```rplcmt_textlen (int)```: Text length before replacement.
 
 **Constructor Parameters for ```class Pasting```:**
 
-* superclass parameters
+* ```class Action``` constructor parameters
