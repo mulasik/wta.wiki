@@ -54,7 +54,7 @@ All possible TSLabels are listed in a ```class TSLabels``` in the module ```name
 * ```rplcmt_textlen```: Length of text replaced during replacement operation.
 * ```settings```: Project settings containing thresholds for relevance.
 
-**Methods:**
+**Public Methods:**
 
 **```__str__() -> str```**
 
