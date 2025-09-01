@@ -29,7 +29,7 @@ See [Key Terms and Their Definitions](https://github.com/mulasik/wta/blob/main/R
 
 The ```class TSBuilder``` stores basic data on the transformation retrieved directly from a keystroke log file required for generating objects of type ```TransformingSequence```.
 
-A TSBuilder can have one of the following labels:
+Both a TSBuilder and Transforming Sequence can have one of the following labels:
 
 * ```append```
 * ```insertion```
@@ -39,7 +39,7 @@ A TSBuilder can have one of the following labels:
 * ```pasting```
 * ```navigation```
 
-All TSLabels are defined in a ```class TSLabels``` in the module ```names.py```.
+All possible TSLabels are listed in a ```class TSLabels``` in the module ```names.py```.
 
 **Fields:**
 
