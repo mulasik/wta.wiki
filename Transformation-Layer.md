@@ -1,6 +1,6 @@
-# Main theoretical concepts
+# MAIN THEORETICAL CONCEPTS
 
-The Transformation Layer is the first layer generated in the processing pipeline. Its main theoretical concepts building the transformation layer are:
+The Transformation Layer is the first layer generated in the processing pipeline. The main theoretical concepts building the transformation layer are:
 
 * ***transforming sequence*** represented in the code as ```class TS```, generated with the ```run``` method of the class ```class TSFactory```
 * ***TPSF***
