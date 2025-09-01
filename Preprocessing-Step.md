@@ -117,61 +117,27 @@ There are 7 primary types of actions:
 * Replacement: Replacing a marked text segment with a new character or empty sequence.
 * Pasting: Pasting a text segment.
 
-**Constructor of ```class Action```:**
-
-```def __init__(self, content: str, startpos: int, endpos: int | None) -> None```
-
-Parameters:
+**Constructor Parameters for ```class Action```:**
 
 * ```content (str)```: The character(s) associated with the action.
 * ```startpos (int)```: The position where the action begins.
 * ```endpos (int | None)```: The position where the action ends.
 
-**Constructor of ```class KeyboardAction```:**
+**Constructor Parameters for ```class KeyboardAction```:**
 
-```
-def __init__(
-    self,
-    content: str,
-    startpos: int,
-    endpos: int | None,
-    keyname: str,
-    starttime: float,
-    endtime: float,
-    preceding_pause: float | None,
-    textlen: int,
-) -> None
-```
-
-Parameters:
-
+* ```class Action``` parameters
 * ```keyname (str)```: Name of the key that triggered the action.
 * ```starttime (float)```: Time when the key press started (in seconds).
 * ```endtime (float)```: Time when the key press ended (in seconds).
 * ```preceding_pause (float | None)```: Time elapsed since the previous keystroke.
 * ```textlen (int)```: Length of the text at the time of the action.
 
+**Constructor Parameters for ```class Replacement```:**
 
-**Constructor of ```class Replacement```:**
-
-```
-def __init__(
-    self,
-    content: str,
-    startpos: int,
-    endpos: int | None,
-    rplcmt_endpos: int,
-    rplcmt_textlen: int,
-) -> None
-```
-
-Parameters:
-
+* ```class Action``` parameters
 * ```rplcmt_endpos (int)```: End position of the replaced segment.
 * ```rplcmt_textlen (int)```: Text length before replacement.
 
-**Constructor of ```class Pasting```:**
+**Constructor Parameters for ```class Pasting```:**
 
-```
-def __init__(self, content: str, startpos: int, endpos: int | None) -> None
-```
+* superclass parameters
