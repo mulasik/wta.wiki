@@ -191,6 +191,16 @@ The ```Tpsf class``` represents a TPSF. It encapsulates a single version of text
 * ```deleted_tus (list[Textunit])```: List of deleted text units.
 * ```final (bool, default: False)```: Whether this is the final transformation step.
 
+**Methods:**
+
+**```__str__(self) -> str```**
+
+Returns a formatted string representation of the TPSF.
+
+**```to_dict(self) -> TpsfDict```**
+
+Serializes the TPSF into a TpsfDict structure.
+
 **TypedDict: TpsfDict**
 
 A serializable dictionary representation of a Tpsf instance, designed for exporting TPSF data.
