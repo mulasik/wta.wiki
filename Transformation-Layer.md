@@ -64,6 +64,22 @@ Return a formatted string representation of the ```TSBuilder```.
 
 Convert the ```TSBuilder``` to a dictionary representation.
 
+**TypedDict: TSDict**
+
+A dictionary representation of a ```TSBuilder ``` instance.
+
+```
+class TSBuilderDict(TypedDict):
+    text: str
+    label: str
+    startpos: int
+    endpos: int | None
+    starttime: float | None
+    endtime: float | None
+    pauses: list[float]
+    following_pause: float
+```
+
 
 ## class TransformingSequence (frozen dataclass)
 
