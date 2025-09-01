@@ -13,7 +13,6 @@ See [Key Terms and Their Definitions](https://github.com/mulasik/wta/blob/main/R
 
 The Transformation and Burst Layers are projected on the Sentence Layer at a later processing stage. 
 
-***
 # Classes
 
 ## ```class TextunitFactory```
