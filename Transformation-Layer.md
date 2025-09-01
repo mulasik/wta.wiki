@@ -1,4 +1,4 @@
-# Theoretical Framework
+# Layer Theoretical Framework
 
 ## Main Concepts
 
@@ -19,7 +19,7 @@ The Sentence and Burst Layers are projected on the Transformation Layer. As a re
 
 See [Key Terms and Their Definitions](https://github.com/mulasik/wta/blob/main/README.md#key-terms-and-their-definitions) for detailed definitions of the terms *text units*, *segments*, and *bursts*.
 
-# Classes
+# Layer Classes
 
 ## ```class TS``` (@dataclass)
 
