@@ -1,0 +1,1 @@
+The Wiki pages provide information on main classes of THEtool and the theoretical concepts behind the classes. The serve as guidance for matching the theoretical framework presented in our papers with the code in this repository.
