@@ -2,18 +2,18 @@
 
 ## Preprocessing Step
 
-The preprocessing step is not reflected in the theoretical framework. It merely consists in preparing the keystroke logs for proper downstream processing.
+*The preprocessing step is not reflected in the theoretical framework. It merely consists in preparing the keystroke logs for proper downstream processing.*
 
 ### ```class EventFactory```
 
 The EventFactory class is responsible for parsing keystroke log files (in either scriptlog_idfx, inputlog_idfx, or protext_csv formats) and transforming their events into strongly-typed Event objects. These events are used for generating actions, transforming sequences, and managing text history within the processing pipeline.
 
 Supported Event Types:
-* NavigationKeyboardEvent
-* BDeletionKeyboardEvent (Backspace deletions)
-* DDeletionKeyboardEvent (Delete key deletions)
-* ProductionKeyboardEvent (Character insertions/productions)
-* ReplacementEvent (Sequence replacement)
+* ```NavigationKeyboardEvent```
+* ```BDeletionKeyboardEvent``` (Backspace deletions)
+* ```DDeletionKeyboardEvent``` (Delete key deletions)
+* ```ProductionKeyboardEvent``` (Character insertions/productions)
+* ```ReplacementEvent``` (Sequence replacement)
 
 ### ```class BaseEvent``` 
 
@@ -83,16 +83,16 @@ Aggregates Action objects into groups based on action type and cursor position c
 **Aggregation Rules**
 
 Aggregation is performed for the following action types:
-* Append: Consecutive positions (e.g., startpos, startpos+1, startpos+2).
-* Insertion: Same rule as Append.
-* Deletion (Backspace): Consecutive positions in reverse (e.g., startpos, startpos-1, startpos-2).
-* Midletion: Same as Backspace deletion.
-* Deletion (Delete key): Aggregates when cursor position remains the same and text length decreases.
+* ```Append```: Consecutive positions (e.g., startpos, startpos+1, startpos+2).
+* ```Insertion```: Same rule as Append.
+* ```Deletion``` (Backspace): Consecutive positions in reverse (e.g., startpos, startpos-1, startpos-2).
+* ```Midletion```: Same as Backspace deletion.
+* ```Deletion``` (Delete key): Aggregates when cursor position remains the same and text length decreases.
 
 Aggregation is not performed for:
-* Replacement
-* Pasting
-* Navigation
+* ```Replacement```
+* ```Pasting```
+* ```Navigation```
 
 **Methods:**
 
