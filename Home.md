@@ -2,7 +2,7 @@ The Wiki pages provide information on main classes of THEtool and the theoretica
 
 # Preprocessing Step
 
-The preprocessing step is not reflected in the theoretical framework. It merely consists in preparing the keystroke logs for proper downstream processing. Go to [Preprocessing Step](https://github.com/mulasik/wta/wiki/Preprocessing-Step) for more details.
+Go to [Preprocessing Step](https://github.com/mulasik/wta/wiki/Preprocessing-Step) for more details.
 
 # Transformation Layer
 
