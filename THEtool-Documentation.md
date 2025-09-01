@@ -176,6 +176,12 @@ Parameters:
 * ```rplcmt_endpos (int)```: End position of the replaced segment.
 * ```rplcmt_textlen (int)```: Text length before replacement.
 
+**Constructor of ```class Pasting```:**
+
+```
+def __init__(self, content: str, startpos: int, endpos: int | None) -> None
+```
+
 ##  Transformation Layer
 
 ### ```class TpsfFactory```
