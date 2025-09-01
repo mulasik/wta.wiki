@@ -216,3 +216,46 @@ class TpsfDict(TypedDict):
 
 
 ## ```class TpsfFactory```
+
+The ```class TpsfFactory``` processes a list of transforming sequences to generate a sequence of TPSF objects, each representing a distinct version of text.
+
+It recognizes the following TS types:
+
+* Text production: append, insertion, pasting
+* Text deletion: deletion, midletion
+* Text replacement: replacement (deletes and inserts in one operation)
+* Navigation: navigation (no text change, excluded from TPSF generation)
+
+**Methods:**
+
+**```run(tss: list[TransformingSequence], settings: Settings) -> list[Tpsf]```**
+
+Generates a list of Tpsf objects from a sequence of transforming sequences.
+
+Args:
+
+* ```tss (list[TransformingSequence])```: List of transforming sequences representing editing actions.
+* ```settings (Settings)```: Configuration object containing processing rules (e.g., spellchecking, pause thresholds).
+
+Returns:
+
+* ```list[Tpsf]```: Ordered list of TPSF objects representing successive text revisions.
+
+Key Steps:
+
+* Filters out non-relevant TS types (e.g., navigation).
+* Reconstructs text version after each transformation.
+* Extracts Text Units (TUs) using TextunitFactory.
+* Determines TPSF relevance using:
+* Direct flag (ts.relevance) if spellchecking is disabled.
+* Spellchecking-based evaluation if enabled.
+* Aggregates irrelevant transforming sequences when necessary.
+* Produces a fully populated Tpsf object.
+
+**Helper Functions:**
+
+**```_determine_tpsf_relevance(textunits: list[Textunit], settings: Settings) -> bool```**
+
+* Determines whether a TPSF is relevant based on modified or new text units.
+* Uses NLP tagging (settings.nlp_model.tag_words) to detect typos.
+* Returns False if any typo is detected; otherwise, True.
