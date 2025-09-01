@@ -1,4 +1,4 @@
-# ```class EventFactory```
+## ```class EventFactory```
 
 The EventFactory class is responsible for parsing keystroke log files (in either scriptlog_idfx, inputlog_idfx, or protext_csv formats) and transforming their events into strongly-typed Event objects. These events are used for generating actions, transforming sequences, and managing text history within the processing pipeline.
 
@@ -9,7 +9,7 @@ Supported Event Types:
 * ```ProductionKeyboardEvent``` (Character insertions/productions)
 * ```ReplacementEvent``` (Sequence replacement)
 
-# ```class BaseEvent``` 
+## ```class BaseEvent``` 
 
 The BaseEvent class serves as the foundational class for representing keystroke events within the event processing pipeline. Each event stores its content, positional information, and sequential relationships to adjacent events. Subclasses extend this base class to represent specific event types such as keyboard production, deletion, navigation, and replacements.
 
@@ -28,7 +28,7 @@ This class also supports integration with an Action object (through to_action())
 * ```prev_evnt: BaseEvent | None``` – Reference to the preceding event (if available).
 * ```next_evnt: BaseEvent | None``` – Reference to the succeeding event (if available).
 
-# ```class KeyboardEvent```
+## ```class KeyboardEvent```
 
 The KeyboardEvent and its subclasses represent keyboard-related keystroke events. These events describe:
 * Character production (typing or pasting)
@@ -49,7 +49,7 @@ Each event stores timing, key information, and context for later conversion into
 * ```settings (Settings)```: Application settings (used for mapping corrections).
 * ```char_number_diff (int)```: Format-specific correction factor for position vs. document length.
 
-# ```class ActionFactory```
+## ```class ActionFactory```
 
 A class responsible for generating Action objects corresponding to each BaseEvent. Each event maps to at most one action, and the resulting list has the same logical length as the event sequence (excluding events that produce no action).
 
@@ -104,7 +104,7 @@ Parameters:
 Returns:
 * ```dict[str, list[Action]]```: A dictionary where keys are group identifiers (<ActionType>_<index>) and values are lists of aggregated Action objects.
 
-# ```class Action```
+## ```class Action```
 
 The Action class and its subclasses represent actions derived from keystroke events during text production. Each action captures a specific type of editing operation such as typing, deleting, navigating, or pasting.
 
