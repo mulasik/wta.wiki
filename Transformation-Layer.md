@@ -36,7 +36,7 @@ Each transforming sequence can have one of the following labels:
 
 This class is a key component of the text editing analysis pipeline, integrating bursts, segments, pauses, and relevance computation.
 
-*Constructor Parameters:*
+**Constructor Parameters:**
 
 * ```text```: Text content of the transformation.
 * ```label```: Edit operation type (append, insertion, etc.).
@@ -50,7 +50,7 @@ This class is a key component of the text editing analysis pipeline, integrating
 * ```bursts```: List of bursts (result of Burst Layer projection).
 * ```settings```: Project settings containing thresholds for relevance.
 
-*Attributes:*
+**Attributes:**
 
 * ```text```: Text content of the TS.
 * ```replaced_text```: Original text replaced during replacement operation.
@@ -66,7 +66,114 @@ This class is a key component of the text editing analysis pipeline, integrating
 * ```sscope```: Sentence-level scope of the TS.
 * ```relevance```: Boolean flag indicating whether the TS is considered relevant.
 
+**Relevant Methods:**
+
+**```extract_ts_burst_scope() -> str```**
+
+Determine the burst-level scope (```bscope```), based on pauses and the number of pause bursts (*P-Bursts*):
+* UNI_PBURST: The TS starts and ends with a pause above threshold (the transformation builds a *P-Burst*).
+* IN_PBURST: Either preceding or following pause is above threshold.
+* CROSS_PBURST: Transformation spans across two *P-Bursts*.
+* MULTI_PBURST: Transformation spans more than two *P-Bursts*.
+* NO_PBURST: No pause above threshold detected (the transformation is an *R-Burst*).
+* UNK: Unknown scope.
+
+**```determine_ts_relevance(settings: Settings) -> bool```**
+
+Compute the relevance of the transformation using:
+* Minimum edit distance (min_edit_distance),
+* Minimum token count (ts_min_tokens_number),
+* Edit distance + token number combination,
+* Punctuation inclusion rules.
+
+**```__str__() -> str```**
+
+Return a formatted string representation of the TS.
+
+**```to_dict() -> TSDict```**
+
+Convert the TS to a dictionary representation.
+
+**TypedDict: TSDict**
+
+A dictionary representation of a TS instance.
+
+```
+class TSDict(TypedDict):
+    text: str
+    label: str
+    startpos: int
+    endpos: int | None
+    starttime: float | None
+    endtime: float | None
+    pauses: list[float]
+    following_pause: float
+    bursts: list[BurstDict]
+    bscope: str | None
+    segments: list[SegmentDict]
+    sscope: str | None
+```
+
 ## ```class TSFactory```
+
+```TsFactory``` is a class responsible for generating TS objects from action groups.
+
+The factory handles the creation of TS objects and can enrich them with additional details such as:
+
+* sentence-level scope,
+* burst-level structure,
+* segments corresponding to text units the TS contains.
+
+**Methods:**
+
+**```run(action_groups: dict[str, list[Action]], settings: Settings) -> list[TransformingSequence]```**
+
+Generates a list of TS objects from action groups.
+
+Parameters:
+
+* action_groups: Dictionary mapping action group identifiers (e.g., "append_0") to a list of Action objects.
+* settings: Project Settings object containing configuration options.
+
+Returns:
+
+A list of TS objects.
+
+Description:
+
+* Combines all actions in a group to retrieve the TS text.
+* Determines the start and end positions.
+* Retrieves start and end timestamps as well as pauses (if actions are keyboard events).
+* Adjusts positions for deletions, midletions, and replacements.
+* Generates bursts using BurstFactory.
+* Returns a list of TS objects.
+
+**```extend_ts_with_details(tpsf_id: int, tpsf_text: str, ts: TransformingSequence, tus_current: list[TextUnitBuilder], prev_tpsf: Tpsf|None, prev_tus: list[TextUnitBuilder]) -> TransformingSequence```**
+
+Enriches a TransformingSequence with additional details.
+
+Parameters:
+* tpsf_id: Identifier of the current TPSF.
+* tpsf_text: Full text of the current TPSF.
+* ts: TS object to be enriched.
+* tus_current: List of current text units (TextUnitBuilder objects) for the segment.
+* prev_tpsf: Optional previous TPSF.
+* prev_tus: List of previous text units.
+
+Returns:
+
+The enriched TS object.
+
+Description:
+
+* Identifies deleted text units and previously impacted text units.
+* Determines sentence-level scope using ScopeClassifier.
+* Extracts segments using different segmenters:
+* DelTSSegmenter for deletion/midletion,
+* ReplTSSegmenter for replacements,
+* SegmentFactory for remaining operations.
+* Sets the segments and, for replacements, the replaced text segments.
+* Prints TS details.
 
 ## ```class Tpsf```
 
