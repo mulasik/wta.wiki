@@ -44,10 +44,10 @@ This class is a key component of the text editing analysis pipeline, integrating
 * ```endpos```: End position in the text (None if not applicable).
 * ```starttime```: Timestamp when the first event started.
 * ```endtime```: Timestamp when the last event ended.
-* ```pauses```: List of pauses preceding the transformation.
-* ```following_pause```: Pause following this transformation.
-* ```rplcmt_textlen```: Length of replaced text (for replacement operations).
-* ```bursts```: List of associated bursts.
+* ```pauses```: List of preceding pauses of each character of the TS.
+* ```following_pause```: Pause following the last character of the TS.
+* ```rplcmt_textlen```: Length of text replaced during replacement operation.
+* ```bursts```: List of bursts (result of Burst Layer projection).
 * ```settings```: Project settings containing thresholds for relevance.
 
 *Attributes:*
@@ -56,7 +56,7 @@ This class is a key component of the text editing analysis pipeline, integrating
 * ```replaced_text```: Original text replaced during replacement operation.
 * ```label```: Edit operation label.
 * ```startpos```, ```endpos```: Start and end positions in the text.
-* ```starttime```, ```endtime```: Timing metadata.
+* ```starttime```, ```endtime```: Timestamp when the first event started and ended.
 * ```pauses```: List of preceding pauses of each character of the TS.
 * ```following_pause```: Pause following the last character of the TS.
 * ```bursts```: List of bursts (result of Burst Layer projection).
