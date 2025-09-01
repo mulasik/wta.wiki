@@ -4,4 +4,6 @@
 # ```class ScopeClassifier```
 # ```class SentenceHistoryFactory```
 # ```class SentenceHistory``` (@dataclass)
+# ```class SegmentFactory```
+# ```class Segment``` (@dataclass)
 # ```class OperationClassifier```
