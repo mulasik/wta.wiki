@@ -23,6 +23,49 @@ See [Key Terms and Their Definitions](https://github.com/mulasik/wta/blob/main/R
 
 ## ```class TS``` (@dataclass)
 
+The ```class TS``` represents an editing transformation applied to a text, capturing the transition from one text version to another. It models a sequence of actions, their timing, pauses, and structural segments.
+
+Each transforming sequence can have one of the following labels:
+
+* ```append```
+* ```insertion```
+* ```deletion```
+* ```midletion```
+* ```replacement```
+* ```pasting```
+
+This class is a key component of the text editing analysis pipeline, integrating bursts, segments, pauses, and relevance computation.
+
+*Constructor Parameters:*
+
+* ```text```: Text content of the transformation.
+* ```label```: Edit operation type (append, insertion, etc.).
+* ```startpos```: Start position in the text.
+* ```endpos```: End position in the text (None if not applicable).
+* ```starttime```: Timestamp when the first event started.
+* ```endtime```: Timestamp when the last event ended.
+* ```pauses```: List of pauses preceding the transformation.
+* ```following_pause```: Pause following this transformation.
+* ```rplcmt_textlen```: Length of replaced text (for replacement operations).
+* ```bursts```: List of associated bursts.
+* ```settings```: Project settings containing thresholds for relevance.
+
+*Attributes:*
+
+* ```text```: Text content of the TS.
+* ```replaced_text```: Original text replaced during replacement operation.
+* ```label```: Edit operation label.
+* ```startpos```, ```endpos```: Start and end positions in the text.
+* ```starttime```, ```endtime```: Timing metadata.
+* ```pauses```: List of preceding pauses of each character of the TS.
+* ```following_pause```: Pause following the last character of the TS.
+* ```bursts```: List of bursts (result of Burst Layer projection).
+* ```bscope```: Burst-level scope of the TS (result of Burst Layer projection).
+* ```segments```: List of sentence segments (result of Sentence Layer projection).
+* ```replaced_segments```: Sentence segments replaced during replacement operation (result of Sentence Layer projection).
+* ```sscope```: Sentence-level scope of the TS.
+* ```relevance```: Boolean flag indicating whether the TS is considered relevant.
+
 ## ```class TSFactory```
 
 ## ```class Tpsf```
