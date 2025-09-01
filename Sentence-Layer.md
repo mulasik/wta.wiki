@@ -8,7 +8,7 @@ The main theoretical concepts building the Sentence Layer are:
 * ***sentence history*** 
 * ***sentence histories***
 
-See [Key Terms and Their Definitions](https://github.com/mulasik/wta/blob/main/README.md#key-terms-and-their-definitions) for detailed definitions of the terms *transforming sequence*, *TPSF*, and *text history*.
+See [Key Terms and Their Definitions](https://github.com/mulasik/wta/blob/main/README.md#key-terms-and-their-definitions) for detailed definitions of the terms *text unit* and *sentence history*.
 
 ## Layers Projection
 
