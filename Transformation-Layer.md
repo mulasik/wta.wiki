@@ -177,4 +177,32 @@ Description:
 
 ## ```class Tpsf```
 
+The ```Tpsf class``` represents a TPSF. It encapsulates a single version of text along with its associated TS, text units, and information about its relevance.
+
+**Fields:**
+
+* ```revision_id (int)```: Unique identifier for this revision.
+* ```text (str)```: The resulting text after this transformation.
+* ```ts (TransformingSequence)```: The main transforming sequence for this revision.
+* ```prev_tpsf (Optional[Tpsf])```: Reference to the previous TPSF (if any).
+* ```textunits (list[Textunit])```: Current text units after this transformation.
+* ```relevance (bool)```: Indicates whether this TPSF is considered relevant.
+* ```irrelevant_tss_aggregated (tuple[TransformingSequence, ...])```: Aggregated transforming sequences marked as irrelevant.
+* ```deleted_tus (list[Textunit])```: List of deleted text units.
+* ```final (bool, default: False)```: Whether this is the final transformation step.
+
+**TypedDict: TpsfDict**
+
+A serializable dictionary representation of a Tpsf instance, designed for exporting TPSF data.
+
+```
+class TpsfDict(TypedDict):
+    revision_id: int
+    prev_text_version: str | None
+    result_text: str
+    transforming_sequence: TSDict
+    textunits: TextUnitsDict
+```
+
+
 ## ```class TpsfFactory```
