@@ -37,13 +37,19 @@ This class also supports integration with an Action object (through to_action())
 * prev_evnt: BaseEvent | None – Reference to the preceding event (if available).
 * next_evnt: BaseEvent | None – Reference to the succeeding event (if available).
 
-## class ActionFactory, class Action
+## class ActionFactory
+## class Action
 ## class TpsfFactory
-## class TSFactory, @dataclass TS
-## class TextunitFactory, @dataclass Textunit
+## class TSFactory
+## @dataclass TS
+## class TextunitFactory
+## @dataclass Textunit
 ## @dataclass Spsf
 ## class ScopeClassifier
-## class SegmentFactory, @dataclass Segment
-## class BurstFactory, @dataclass Burst
-## class SentenceHistoryFactory, @dataclass SentenceHistory
+## class SegmentFactory
+## @dataclass Segment
+## class BurstFactory
+## @dataclass Burst
+## class SentenceHistoryFactory
+## @dataclass SentenceHistory
 ## class OperationClassifier
