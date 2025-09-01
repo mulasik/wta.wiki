@@ -58,11 +58,11 @@ All possible TSLabels are listed in a ```class TSLabels``` in the module ```name
 
 **```__str__() -> str```**
 
-Return a formatted string representation of the TS.
+Return a formatted string representation of the ```TSBuilder```.
 
 **```to_dict() -> TSDict```**
 
-Convert the TS to a dictionary representation.
+Convert the ```TSBuilder``` to a dictionary representation.
 
 
 ## class TransformingSequence (frozen dataclass)
