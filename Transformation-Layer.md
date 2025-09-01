@@ -83,9 +83,13 @@ Convert the ```TSBuilder``` to a dictionary representation.
 * ```sscope```: Sentence-level scope of the TS.
 * ```relevance```: Boolean flag indicating whether the TS is considered relevant.
 
-**Relevant Methods:**
+**Helper Methods:**
 
-**```extract_ts_burst_scope() -> str```**
+**```_retrieve_replaced_text() -> str```**
+
+**```_extract_bursts() -> list[Burst]```**
+
+**```_calculate_bscope() -> str```**
 
 Determine the burst-level scope (```bscope```), based on pauses and the number of pause bursts (*P-Bursts*):
 * ```UNI_PBURST```: The TS starts and ends with a pause above threshold (the transformation builds a *P-Burst*).
@@ -95,7 +99,11 @@ Determine the burst-level scope (```bscope```), based on pauses and the number o
 * ```NO_PBURST```: No pause above threshold detected (the transformation is an *R-Burst*).
 * ```UNK```: Unknown scope.
 
-**```determine_ts_relevance(settings: Settings) -> bool```**
+**```_extract_segments() -> list[Segment]```**
+
+**```_calculate_sscope() -> str```**
+
+**```_determine_ts_relevance(settings: Settings) -> bool```**
 
 Compute the relevance of the transformation using:
 * Minimum edit distance (min_edit_distance),
