@@ -1,3 +1,9 @@
+# Theoretical Framework
+
+The preprocessing step is not reflected in the theoretical framework. It merely consists in preparing the keystroke logs for proper downstream processing. 
+
+# Classes
+
 ## ```class EventFactory```
 
 The EventFactory class is responsible for parsing keystroke log files (in either scriptlog_idfx, inputlog_idfx, or protext_csv formats) and transforming their events into strongly-typed Event objects. These events are used for generating actions, transforming sequences, and managing text history within the processing pipeline.
