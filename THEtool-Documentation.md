@@ -41,15 +41,15 @@ This class also supports integration with an Action object (through to_action())
 ## class Action
 ## class TpsfFactory
 ## class TSFactory
-## @dataclass TS
+## class TS (@dataclass)
 ## class TextunitFactory
-## @dataclass Textunit
-## @dataclass Spsf
+## class Textunit (@dataclass)
+## class Spsf (@dataclass)
 ## class ScopeClassifier
 ## class SegmentFactory
-## @dataclass Segment
+## class Segment (@dataclass)
 ## class BurstFactory
-## @dataclass Burst
+## class Burst (@dataclass)
 ## class SentenceHistoryFactory
-## @dataclass SentenceHistory
+## class SentenceHistory (@dataclass)
 ## class OperationClassifier
