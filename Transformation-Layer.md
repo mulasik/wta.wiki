@@ -1,4 +1,4 @@
-# Layer Theoretical Framework
+# Theoretical Framework
 
 ## Main Concepts
 
