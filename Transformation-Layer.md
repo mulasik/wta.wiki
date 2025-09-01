@@ -71,12 +71,12 @@ This class is a key component of the text editing analysis pipeline, integrating
 **```extract_ts_burst_scope() -> str```**
 
 Determine the burst-level scope (```bscope```), based on pauses and the number of pause bursts (*P-Bursts*):
-* UNI_PBURST: The TS starts and ends with a pause above threshold (the transformation builds a *P-Burst*).
-* IN_PBURST: Either preceding or following pause is above threshold.
-* CROSS_PBURST: Transformation spans across two *P-Bursts*.
-* MULTI_PBURST: Transformation spans more than two *P-Bursts*.
-* NO_PBURST: No pause above threshold detected (the transformation is an *R-Burst*).
-* UNK: Unknown scope.
+* ```UNI_PBURST```: The TS starts and ends with a pause above threshold (the transformation builds a *P-Burst*).
+* ```IN_PBURST```: Either preceding or following pause is above threshold.
+* ```CROSS_PBURST```: Transformation spans across two *P-Bursts*.
+* ```MULTI_PBURST```: Transformation spans more than two *P-Bursts*.
+* ```NO_PBURST```: No pause above threshold detected (the transformation is an *R-Burst*).
+* ```UNK```: Unknown scope.
 
 **```determine_ts_relevance(settings: Settings) -> bool```**
 
@@ -132,8 +132,8 @@ Generates a list of TS objects from action groups.
 
 Parameters:
 
-* action_groups: Dictionary mapping action group identifiers (e.g., "append_0") to a list of Action objects.
-* settings: Project Settings object containing configuration options.
+* ```action_groups```: Dictionary mapping action group identifiers (e.g., "append_0") to a list of Action objects.
+* ```settings```: Project Settings object containing configuration options.
 
 Returns:
 
@@ -153,12 +153,12 @@ Description:
 Enriches a TransformingSequence with additional details.
 
 Parameters:
-* tpsf_id: Identifier of the current TPSF.
-* tpsf_text: Full text of the current TPSF.
-* ts: TS object to be enriched.
-* tus_current: List of current text units (TextUnitBuilder objects) for the segment.
-* prev_tpsf: Optional previous TPSF.
-* prev_tus: List of previous text units.
+* ```tpsf_id```: Identifier of the current TPSF.
+* ```tpsf_text```: Full text of the current TPSF.
+* ```ts```: TS object to be enriched.
+* ```tus_current```: List of current text units (TextUnitBuilder objects) for the segment.
+* ```prev_tpsf```: Optional previous TPSF.
+* ```prev_tus```: List of previous text units.
 
 Returns:
 
