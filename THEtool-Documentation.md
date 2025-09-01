@@ -22,17 +22,17 @@ The BaseEvent class serves as the foundational class for representing keystroke 
 This class also supports integration with an Action object (through to_action()), allowing events to be transformed into higher-level actions for downstream processing.
 
 **Constructor Parameters:**
-* content (str): The textual content associated with the event.
-* startpos (int): The starting position of the event in the text.
-* endpos (int | None): The ending position of the event in the text (may be None for events without a defined end).
+* ```content (str)```: The textual content associated with the event.
+* ```startpos (int)```: The starting position of the event in the text.
+* ```endpos (int | None)```: The ending position of the event in the text (may be None for events without a defined end).
 
 **Attributes:**
 
-* content: str – The text content related to the event.
-* startpos: int – Index of the first character affected by the event.
-* endpos: int | None – Index of the last character affected by the event (can be None).
-* prev_evnt: BaseEvent | None – Reference to the preceding event (if available).
-* next_evnt: BaseEvent | None – Reference to the succeeding event (if available).
+* ```content: str``` – The text content related to the event.
+* ```startpos: int``` – Index of the first character affected by the event.
+* ```endpos: int | None``` – Index of the last character affected by the event (can be None).
+* ```prev_evnt: BaseEvent | None``` – Reference to the preceding event (if available).
+* ```next_evnt: BaseEvent | None``` – Reference to the succeeding event (if available).
 
 ### ```class KeyboardEvent```
 
@@ -45,15 +45,15 @@ Each event stores timing, key information, and context for later conversion into
 
 **Constructor Parameters:**
 
-* content (str): The character(s) associated with the event.
-* startpos (int): Cursor position before the event.
-* endpos (int | None): Cursor position after the event.
-* keyname (str): Key identifier (e.g., VK_B, VK_BACK).
-* starttime (float): Key press start time (in seconds).
-* endtime (float): Key release time (in seconds).
-* textlen (int): Document length at the time of the event.
-* settings (Settings): Application settings (used for mapping corrections).
-* char_number_diff (int): Format-specific correction factor for position vs. document length.
+* ```content (str)```: The character(s) associated with the event.
+* ```startpos (int)```: Cursor position before the event.
+* ```endpos (int | None)```: Cursor position after the event.
+* ```keyname (str)```: Key identifier (e.g., VK_B, VK_BACK).
+* ```starttime (float)```: Key press start time (in seconds).
+* ```endtime (float)```: Key release time (in seconds).
+* ```textlen (int)```: Document length at the time of the event.
+* ```settings (Settings)```: Application settings (used for mapping corrections).
+* ```char_number_diff (int)```: Format-specific correction factor for position vs. document length.
 
 ### ```class ActionFactory```
 
@@ -70,11 +70,11 @@ This class does not require instantiation—its methods are static.
 Generates actions from a collection of BaseEvent objects.
 
 Parameters:
-* evnts (Collection[BaseEvent]): A collection (e.g., list) of events to process.
+* ```evnts (Collection[BaseEvent])```: A collection (e.g., list) of events to process.
 
 Returns:
 
-* list[Action]: A list of generated Action objects. Events without corresponding actions are skipped.
+* ```list[Action]```: A list of generated Action objects. Events without corresponding actions are skipped.
 
 ### ```class ActionAggregator ```
 
@@ -101,10 +101,10 @@ Aggregation is not performed for:
 Aggregates actions based on the rules above.
 
 Parameters:
-* acts (list[Action]): A list of actions to aggregate.
+* ```acts (list[Action])```: A list of actions to aggregate.
 
 Returns:
-* dict[str, list[Action]]: A dictionary where keys are group identifiers (<ActionType>_<index>) and values are lists of aggregated Action objects.
+* ```dict[str, list[Action]]```: A dictionary where keys are group identifiers (<ActionType>_<index>) and values are lists of aggregated Action objects.
 
 ### ```class Action```
 
