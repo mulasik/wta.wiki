@@ -70,7 +70,7 @@ Returns:
 
 * ```list[Action]```: A list of generated Action objects. Events without corresponding actions are skipped.
 
-# ```class ActionAggregator ```
+## ```class ActionAggregator ```
 
 Aggregates Action objects into groups based on action type and cursor position consecutiveness. This grouping is essential for identifying transformation sequences (e.g., continuous typing, bulk deletions).
 
