@@ -12,20 +12,24 @@ See [Key Terms and Their Definitions](https://github.com/mulasik/wta/blob/main/R
 
 ## Layers Projection
 
-The Sentence and Burst Layers are projected on the Transformation Layer. As a result the *transforming sequence* and the *TPSF* are enriched with further information:
+The Sentence and Burst Layers are projected on the Transformation Layer. As a result the *transforming sequence* and the *TPSF* are enriched with further information.
+
+TPSF:
 * list of ***text units*** which the given TPSF is composed of (projection of the ***Sentence Layer*** on the Transformation Layer)
-* list of ***sentences*** or ***sentence segments*** building the TS (projection of the ***Sentence Layer*** on the Transformation Layer)
+
+TS:
+* list of ***transforming segments*** (sentences or sentence parts) building the TS (projection of the ***Sentence Layer*** on the Transformation Layer)
 * list of ***bursts*** or ***burst parts*** which result in the TS (projection of the ***Burst Layer*** on the Transformation Layer)
 
-See [Key Terms and Their Definitions](https://github.com/mulasik/wta/blob/main/README.md#key-terms-and-their-definitions) for detailed definitions of the terms *text units*, *segments*, and *bursts*.
+See [Key Terms and Their Definitions](https://github.com/mulasik/wta/blob/main/README.md#key-terms-and-their-definitions) for detailed definitions of the terms *text units*, *transforming segments*, *bursts*, and *transforming scope*.
 
 # Layer Classes
 
-## ```class TS``` (@dataclass)
+## ```class TSBuilder``` (frozen dataclass)
 
-The ```class TS``` represents an editing transformation applied to a text, capturing the transition from one text version to another. It models a sequence of actions, their timing, pauses, and structural segments.
+The ```class TSBuilder``` stores basic data on the transformation retrieved directly from a keystroke log file required for generating objects of type ```TransformingSequence```.
 
-Each transforming sequence can have one of the following labels:
+A TSBuilder can have one of the following labels:
 
 * ```append```
 * ```insertion```
@@ -33,10 +37,11 @@ Each transforming sequence can have one of the following labels:
 * ```midletion```
 * ```replacement```
 * ```pasting```
+* ```navigation```
 
-This class is a key component of the text editing analysis pipeline, integrating bursts, segments, pauses, and relevance computation.
+All TSLabels are defined in a ```class TSLabels``` in the module ```names.py```.
 
-**Constructor Parameters:**
+**Fields:**
 
 * ```text```: Text content of the transformation.
 * ```label```: Edit operation type (append, insertion, etc.).
@@ -47,10 +52,22 @@ This class is a key component of the text editing analysis pipeline, integrating
 * ```pauses```: List of preceding pauses of each character of the TS.
 * ```following_pause```: Pause following the last character of the TS.
 * ```rplcmt_textlen```: Length of text replaced during replacement operation.
-* ```bursts```: List of bursts (result of Burst Layer projection).
 * ```settings```: Project settings containing thresholds for relevance.
 
-**Attributes:**
+**Methods:**
+
+**```__str__() -> str```**
+
+Return a formatted string representation of the TS.
+
+**```to_dict() -> TSDict```**
+
+Convert the TS to a dictionary representation.
+
+
+## class TransformingSequence (frozen dataclass)
+
+**Fields:**
 
 * ```text```: Text content of the TS.
 * ```replaced_text```: Original text replaced during replacement operation.
@@ -85,14 +102,6 @@ Compute the relevance of the transformation using:
 * Minimum token count (ts_min_tokens_number),
 * Edit distance + token number combination,
 * Punctuation inclusion rules.
-
-**```__str__() -> str```**
-
-Return a formatted string representation of the TS.
-
-**```to_dict() -> TSDict```**
-
-Convert the TS to a dictionary representation.
 
 **TypedDict: TSDict**
 
