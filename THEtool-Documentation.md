@@ -37,8 +37,8 @@ This class also supports integration with an Action object (through to_action())
 * prev_evnt: BaseEvent | None – Reference to the preceding event (if available).
 * next_evnt: BaseEvent | None – Reference to the succeeding event (if available).
 
-## class ActionFactory
-## class Action
+### class ActionFactory
+### class Action
 
 ##  Transformation Layer
 
