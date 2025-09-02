@@ -52,7 +52,6 @@ All possible TSLabels are listed in a ```class TSLabels``` in the module ```name
 * ```pauses```: List of preceding pauses of each character of the TS.
 * ```following_pause```: Pause following the last character of the TS.
 * ```rplcmt_textlen```: Length of text replaced during replacement operation.
-* ```settings```: Project settings containing thresholds for relevance.
 
 **Public Methods:**
 
@@ -80,7 +79,6 @@ class TSBuilderDict(TypedDict):
     following_pause: float
 ```
 
-
 ## class TransformingSequence (frozen dataclass)
 
 **Fields:**
@@ -98,6 +96,7 @@ class TSBuilderDict(TypedDict):
 * ```replaced_segments```: Sentence segments replaced during replacement operation (result of Sentence Layer projection).
 * ```sscope```: Sentence-level scope of the TS.
 * ```relevance```: Boolean flag indicating whether the TS is considered relevant.
+* ```settings```: Project settings containing thresholds for relevance.
 
 **Helper Methods:**
 
