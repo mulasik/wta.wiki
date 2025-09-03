@@ -9,18 +9,8 @@ The main theoretical concepts building the Sentence Layer are:
 
 See [Key Terms and Their Definitions](https://github.com/mulasik/wta/blob/main/README.md#key-terms-and-their-definitions) for detailed definitions of the terms *text unit* and *sentence history*.
 
-## Layers Projection
-
-The Transformation and Burst Layers are projected on the Sentence Layer at a later processing stage. 
-
 # Classes
 
-## ```class TextunitFactory```
-## ```class Textunit``` (@dataclass)
 ## ```class Spsf``` (@dataclass)
-## ```class ScopeClassifier```
 ## ```class SentenceHistoryFactory```
 ## ```class SentenceHistory``` (@dataclass)
-## ```class SegmentFactory```
-## ```class Segment``` (@dataclass)
-## ```class OperationClassifier```
