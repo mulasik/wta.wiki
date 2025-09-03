@@ -62,6 +62,16 @@ All possible TSLabels are listed in a ```class TSLabels``` in the module ```name
 * ```following_pause```: Pause following the last character of the TS.
 * ```rplcmt_textlen```: Length of text replaced during replacement operation.
 
+**Helper Methods:**
+
+**```_determine_ts_relevance(settings: Settings) -> bool```**
+
+Compute the relevance of the transformation using:
+* Minimum edit distance (min_edit_distance),
+* Minimum token count (ts_min_tokens_number),
+* Edit distance + token number combination,
+* Punctuation inclusion rules.
+
 **Public Methods:**
 
 **```__str__() -> str```**
@@ -106,34 +116,6 @@ class TSBuilderDict(TypedDict):
 * ```sscope```: Sentence-level scope of the TS.
 * ```relevance```: Boolean flag indicating whether the TS is considered relevant.
 * ```settings```: Project settings containing thresholds for relevance.
-
-**Helper Methods:**
-
-**```_retrieve_replaced_text() -> str```**
-
-**```_extract_bursts() -> list[Burst]```**
-
-**```_calculate_bscope() -> str```**
-
-Determine the burst-level scope (```bscope```), based on pauses and the number of pause bursts (*P-Bursts*):
-* ```UNI_PBURST```: The TS starts and ends with a pause above threshold (the transformation builds a *P-Burst*).
-* ```IN_PBURST```: Either preceding or following pause is above threshold.
-* ```CROSS_PBURST```: Transformation spans across two *P-Bursts*.
-* ```MULTI_PBURST```: Transformation spans more than two *P-Bursts*.
-* ```NO_PBURST```: No pause above threshold detected (the transformation is an *R-Burst*).
-* ```UNK```: Unknown scope.
-
-**```_extract_segments() -> list[Segment]```**
-
-**```_calculate_sscope() -> str```**
-
-**```_determine_ts_relevance(settings: Settings) -> bool```**
-
-Compute the relevance of the transformation using:
-* Minimum edit distance (min_edit_distance),
-* Minimum token count (ts_min_tokens_number),
-* Edit distance + token number combination,
-* Punctuation inclusion rules.
 
 **Public Methods:**
 
@@ -309,3 +291,13 @@ Key Steps:
 * Determines whether a TPSF is relevant based on modified or new text units.
 * Uses NLP tagging (settings.nlp_model.tag_words) to detect typos.
 * Returns False if any typo is detected; otherwise, True.
+
+## BoT Layer Projector
+
+Determine the burst-level scope (```bscope```), based on pauses and the number of pause bursts (*P-Bursts*):
+* ```UNI_PBURST```: The TS starts and ends with a pause above threshold (the transformation builds a *P-Burst*).
+* ```IN_PBURST```: Either preceding or following pause is above threshold.
+* ```CROSS_PBURST```: Transformation spans across two *P-Bursts*.
+* ```MULTI_PBURST```: Transformation spans more than two *P-Bursts*.
+* ```NO_PBURST```: No pause above threshold detected (the transformation is an *R-Burst*).
+* ```UNK```: Unknown scope.
