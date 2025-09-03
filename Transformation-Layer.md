@@ -14,14 +14,22 @@ See [Key Terms and Their Definitions](https://github.com/mulasik/wta/blob/main/R
 
 The Sentence and Burst Layers are projected on the Transformation Layer. As a result the *transforming sequence* and the *TPSF* are enriched with further information.
 
+**Projection of Sentence Layer on Transformation Layer**
+
 TPSF:
-* list of ***text units*** which the given TPSF is composed of (projection of the ***Sentence Layer*** on the Transformation Layer)
+* list of ***text units*** which the given TPSF is composed of
 
 TS:
-* list of ***transforming segments*** (sentences or sentence parts) building the TS (projection of the ***Sentence Layer*** on the Transformation Layer)
-* list of ***bursts*** or ***burst parts*** which result in the TS (projection of the ***Burst Layer*** on the Transformation Layer)
+* scope of the TS with regards to sentences (```sscope```)
+* list of ***segments*** (sentences or sentence parts) building the TS (```segments```)
+* list of ***segments*** (sentences or sentence parts) replaced as result of a replacement operation (```replaced_segments```)
 
-See [Key Terms and Their Definitions](https://github.com/mulasik/wta/blob/main/README.md#key-terms-and-their-definitions) for detailed definitions of the terms *text units*, *transforming segments*, *bursts*, and *transforming scope*.
+**Projection of Burst Layer on Transformation Layer**
+
+* scope of the TS with regards to bursts (```bscope```)
+* list of ***bursts*** or ***burst parts*** which result in the TS (```bursts```)
+
+See [Key Terms and Their Definitions](https://github.com/mulasik/wta/blob/main/README.md#key-terms-and-their-definitions) for detailed definitions of the terms *text unit*, *segment*, *burst*, *sentence-related scope*, and *burst-related scope*.
 
 # Layer Classes
 
@@ -288,9 +296,8 @@ Key Steps:
 * Filters out non-relevant TS types (e.g., navigation).
 * Reconstructs text version after each transformation.
 * Extracts Text Units (TUs) using TextunitFactory.
-* Determines TPSF relevance using:
-* Direct flag (ts.relevance) if spellchecking is disabled.
-* Spellchecking-based evaluation if enabled.
+* Generates a fully populated TransformingSequence object.
+* Determines TPSF relevance.
 * Aggregates irrelevant transforming sequences when necessary.
 * Produces a fully populated Tpsf object.
 
