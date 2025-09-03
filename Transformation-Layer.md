@@ -291,13 +291,3 @@ Key Steps:
 * Determines whether a TPSF is relevant based on modified or new text units.
 * Uses NLP tagging (settings.nlp_model.tag_words) to detect typos.
 * Returns False if any typo is detected; otherwise, True.
-
-## BoT Layer Projector
-
-Determine the burst-level scope (```bscope```), based on pauses and the number of pause bursts (*P-Bursts*):
-* ```UNI_PBURST```: The TS starts and ends with a pause above threshold (the transformation builds a *P-Burst*).
-* ```IN_PBURST```: Either preceding or following pause is above threshold.
-* ```CROSS_PBURST```: Transformation spans across two *P-Bursts*.
-* ```MULTI_PBURST```: Transformation spans more than two *P-Bursts*.
-* ```NO_PBURST```: No pause above threshold detected (the transformation is an *R-Burst*).
-* ```UNK```: Unknown scope.
