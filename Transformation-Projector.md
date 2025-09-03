@@ -1,1 +1,3 @@
-## Classes
+## Projector Theoretical Framework
+
+## Projector Classes
