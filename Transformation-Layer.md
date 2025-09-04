@@ -24,6 +24,8 @@ TS attributes:
 * list of ***segments*** (sentences or sentence parts) building the TS (```segments```)
 * list of ***segments*** (sentences or sentence parts) replaced as result of a replacement operation (```replaced_segments```)
 
+see [Sentence Projector](https://github.com/mulasik/wta/blob/main/) for more details.
+
 ### Projection of Burst Layer on Transformation Layer
 
 TS attributes:
