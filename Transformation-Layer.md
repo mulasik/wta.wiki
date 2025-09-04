@@ -167,15 +167,13 @@ class TSDict(TypedDict):
 
 ## ```class TSFactory```
 
-```TsFactory``` is a class for constructing ```TSBuilder``` (Transforming Sequence Builder) instances
-    from groups of user editing actions.
+```TsFactory``` is a class for constructing ```TSBuilder``` (Transforming Sequence Builder) instances from groups of user editing actions.
 
-    This class is primarily used during the preprocessing stage of text transformation,
-    where raw editing actions are mapped into higher-level Transforming Sequences (TSs).
+This class is primarily used during the preprocessing stage of text transformation, where raw editing actions are mapped into higher-level Transforming Sequences (TSs). 
 
-    Returns a list of fully populated ```TSBuilder``` objects for further transformation processing.
+Returns a list of fully populated ```TSBuilder``` objects for further transformation processing.
 
-**Methods:**
+**Public Methods:**
 
 **```run(action_groups: dict[str, list[Action]], settings: Settings) -> list[TransformingSequence]```**
 
@@ -205,7 +203,7 @@ The ```Tpsf class``` represents a TPSF. It encapsulates a single version of text
 * ```deleted_tus (list[Textunit])```: List of deleted text units.
 * ```final (bool, default: False)```: Whether this is the final transformation step.
 
-**Methods:**
+**Public Methods:**
 
 **```__str__(self) -> str```**
 
@@ -240,7 +238,7 @@ It recognizes the following TS types:
 * Text replacement: replacement (deletes and inserts in one operation)
 * Navigation: navigation (no text change, excluded from TPSF generation)
 
-**Methods:**
+**Public Methods:**
 
 **```run(tss: list[TransformingSequence], settings: Settings) -> list[Tpsf]```**
 
