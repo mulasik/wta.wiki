@@ -255,18 +255,43 @@ Returns:
 
 Key Steps:
 
+Processing Steps
+        ----------------
+        1. Filters out "navigation" TSs (they do not affect text content).
+        2. Iterates through each remaining `TSBuilder`:
+           - Extracts the textual modifications (`tpsf_text`, `removed_text`)
+             via `_extract_tpsf_text()`.
+           - Projects sentence and segment-level metadata using `SoTLayerProjector`.
+           - Converts the builder into a finalized `TransformingSequence`.
+           - Builds a list of `TextUnit` objects representing the modified sentence layer.
+           - Determines TPSF relevance with `_determine_tpsf_relevance()`.
+           - Aggregates non-relevant TSs for context preservation.
+           - Creates a `Tpsf` object and appends it to the sequence.
+        3. Returns the full list of TPSFs.
+
 * Filters out non-relevant TS types (e.g., navigation).
 * Reconstructs text version after each transformation.
-* Extracts Text Units (TUs) using TextunitFactory.
+* Retrieves Text Units (TUs) and sentence-related scope using ```SenTransProjector```.
 * Generates a fully populated TransformingSequence object.
 * Determines TPSF relevance.
 * Aggregates irrelevant transforming sequences when necessary.
 * Produces a fully populated Tpsf object.
 
-**Helper Functions:**
+**Helper Methods:**
 
 **```_determine_tpsf_relevance(textunits: list[Textunit], settings: Settings) -> bool```**
 
 * Determines whether a TPSF is relevant based on modified or new text units.
 * Uses NLP tagging (settings.nlp_model.tag_words) to detect typos.
 * Returns False if any typo is detected; otherwise, True.
+
+
+***```_extract_tpsf_text(tsb: TSBuilder) -> tuple[str, str]```***
+
+Extracts the text content and removed text for a given Transforming Sequence Builder.
+
+**Public Methods:**
+
+***```filter_tpsfs(tpsfs: list[Tpsf]) -> list[Tpsf]```***
+
+Filters a list of TPSFs, keeping only those marked as relevant.
