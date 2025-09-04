@@ -80,7 +80,7 @@ Compute the relevance of the transformation using:
 **Public Methods:**
 
 ```
-**to_transforming_sequence**(
+to_transforming_sequence(
             self,
             removed_text: str,
             sscope: str,
@@ -90,7 +90,7 @@ Compute the relevance of the transformation using:
         ) -> TransformingSequence
 ```
 
-Constructs a `TransformingSequence` object
+Assembles and returns a fully populated ```TransformingSequence```.
 
 **```__str__() -> str```**
 
