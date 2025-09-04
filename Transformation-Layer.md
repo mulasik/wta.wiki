@@ -79,13 +79,26 @@ Compute the relevance of the transformation using:
 
 **Public Methods:**
 
+```
+**to_transforming_sequence**(
+            self,
+            removed_text: str,
+            sscope: str,
+            segments: list[Segment],
+            replaced_segments: list[Segment],
+            settings: Settings
+        ) -> TransformingSequence
+```
+
+Constructs a `TransformingSequence` object
+
 **```__str__() -> str```**
 
-Return a formatted string representation of the ```TSBuilder```.
+Returns a formatted string representation of the ```TSBuilder```.
 
 **```to_dict() -> TSDict```**
 
-Convert the ```TSBuilder``` to a dictionary representation.
+Converts the ```TSBuilder``` to a dictionary representation.
 
 **TypedDict: TSDict**
 
