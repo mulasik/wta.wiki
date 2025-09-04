@@ -67,16 +67,6 @@ All possible TSLabels are listed in a ```class TSLabels``` in the module ```name
 * ```following_pause```: Pause following the last character of the TS.
 * ```rplcmt_textlen```: Length of text replaced during replacement operation.
 
-**Helper Methods:**
-
-**```_determine_ts_relevance(settings: Settings) -> bool```**
-
-Compute the relevance of the transformation using:
-* Minimum edit distance (min_edit_distance),
-* Minimum token count (ts_min_tokens_number),
-* Edit distance + token number combination,
-* Punctuation inclusion rules.
-
 **Public Methods:**
 
 ```
@@ -244,30 +234,7 @@ It recognizes the following TS types:
 
 Generates a list of Tpsf objects from a sequence of transforming sequences.
 
-Args:
-
-* ```tss (list[TransformingSequence])```: List of transforming sequences representing editing actions.
-* ```settings (Settings)```: Configuration object containing processing rules (e.g., spellchecking, pause thresholds).
-
-Returns:
-
-* ```list[Tpsf]```: Ordered list of TPSF objects representing successive text revisions.
-
-Key Steps:
-
-Processing Steps
-        ----------------
-        1. Filters out "navigation" TSs (they do not affect text content).
-        2. Iterates through each remaining `TSBuilder`:
-           - Extracts the textual modifications (`tpsf_text`, `removed_text`)
-             via `_extract_tpsf_text()`.
-           - Projects sentence and segment-level metadata using `SoTLayerProjector`.
-           - Converts the builder into a finalized `TransformingSequence`.
-           - Builds a list of `TextUnit` objects representing the modified sentence layer.
-           - Determines TPSF relevance with `_determine_tpsf_relevance()`.
-           - Aggregates non-relevant TSs for context preservation.
-           - Creates a `Tpsf` object and appends it to the sequence.
-        3. Returns the full list of TPSFs.
+Processing Steps:
 
 * Filters out non-relevant TS types (e.g., navigation).
 * Reconstructs text version after each transformation.
@@ -276,19 +243,6 @@ Processing Steps
 * Determines TPSF relevance.
 * Aggregates irrelevant transforming sequences when necessary.
 * Produces a fully populated Tpsf object.
-
-**Helper Methods:**
-
-**```_determine_tpsf_relevance(textunits: list[Textunit], settings: Settings) -> bool```**
-
-* Determines whether a TPSF is relevant based on modified or new text units.
-* Uses NLP tagging (settings.nlp_model.tag_words) to detect typos.
-* Returns False if any typo is detected; otherwise, True.
-
-
-***```_extract_tpsf_text(tsb: TSBuilder) -> tuple[str, str]```***
-
-Extracts the text content and removed text for a given Transforming Sequence Builder.
 
 **Public Methods:**
 
