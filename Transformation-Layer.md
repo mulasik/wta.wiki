@@ -20,7 +20,7 @@ TPSF attributes:
 * list of ***text units*** which the given TPSF is composed of
 
 TS attributes:
-* scope of the TS with regards to sentences (```sscope```)
+* sentence-related scope of the TS (```sscope```)
 * list of ***segments*** (sentences or sentence parts) building the TS (```segments```)
 * list of ***segments*** (sentences or sentence parts) replaced as result of a replacement operation (```replaced_segments```)
 
@@ -29,7 +29,7 @@ See [Sentence Projector](https://github.com/mulasik/wta/wiki/Sentence-Projector)
 ### Projection of Burst Layer on Transformation Layer
 
 TS attributes:
-* scope of the TS with regards to bursts (```bscope```)
+* burst-related scope of the TS (```bscope```)
 * list of ***bursts*** or ***burst parts*** which result in the TS (```bursts```)
 
 See [Burst Projector](https://github.com/mulasik/wta/wiki/Burst-Projector) for more details on the projection.
