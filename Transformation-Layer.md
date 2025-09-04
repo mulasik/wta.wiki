@@ -167,28 +167,19 @@ class TSDict(TypedDict):
 
 ## ```class TSFactory```
 
-```TsFactory``` is a class responsible for generating TS objects from action groups.
+```TsFactory``` is a class for constructing ```TSBuilder``` (Transforming Sequence Builder) instances
+    from groups of user editing actions.
 
-The factory handles the creation of TS objects and can enrich them with additional details such as:
+    This class is primarily used during the preprocessing stage of text transformation,
+    where raw editing actions are mapped into higher-level Transforming Sequences (TSs).
 
-* sentence-level scope,
-* burst-level structure,
-* segments corresponding to text units the TS contains.
+    Returns a list of fully populated ```TSBuilder``` objects for further transformation processing.
 
 **Methods:**
 
 **```run(action_groups: dict[str, list[Action]], settings: Settings) -> list[TransformingSequence]```**
 
-Generates a list of TS objects from action groups.
-
-Parameters:
-
-* ```action_groups```: Dictionary mapping action group identifiers (e.g., "append_0") to a list of Action objects.
-* ```settings```: Project Settings object containing configuration options.
-
-Returns:
-
-A list of TS objects.
+Builds a fully populated ```TSBuilder``` object for each action group and appends it to the result list.
 
 Description:
 
@@ -196,35 +187,7 @@ Description:
 * Determines the start and end positions.
 * Retrieves start and end timestamps as well as pauses (if actions are keyboard events).
 * Adjusts positions for deletions, midletions, and replacements.
-* Generates bursts using BurstFactory.
 * Returns a list of TS objects.
-
-**```extend_ts_with_details(tpsf_id: int, tpsf_text: str, ts: TransformingSequence, tus_current: list[TextUnitBuilder], prev_tpsf: Tpsf|None, prev_tus: list[TextUnitBuilder]) -> TransformingSequence```**
-
-Enriches a TransformingSequence with additional details.
-
-Parameters:
-* ```tpsf_id```: Identifier of the current TPSF.
-* ```tpsf_text```: Full text of the current TPSF.
-* ```ts```: TS object to be enriched.
-* ```tus_current```: List of current text units (TextUnitBuilder objects) for the segment.
-* ```prev_tpsf```: Optional previous TPSF.
-* ```prev_tus```: List of previous text units.
-
-Returns:
-
-The enriched TS object.
-
-Description:
-
-* Identifies deleted text units and previously impacted text units.
-* Determines sentence-level scope using ScopeClassifier.
-* Extracts segments using different segmenters:
-* DelTSSegmenter for deletion/midletion,
-* ReplTSSegmenter for replacements,
-* SegmentFactory for remaining operations.
-* Sets the segments and, for replacements, the replaced text segments.
-* Prints TS details.
 
 ## ```class Tpsf```
 
