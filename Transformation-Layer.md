@@ -24,7 +24,7 @@ TS attributes:
 * list of ***segments*** (sentences or sentence parts) building the TS (```segments```)
 * list of ***segments*** (sentences or sentence parts) replaced as result of a replacement operation (```replaced_segments```)
 
-See [Sentence Projector](https://github.com/mulasik/wta/wiki/Sentence-Projector) for more details.
+See [Sentence Projector](https://github.com/mulasik/wta/wiki/Sentence-Projector) for more details on the projection.
 
 ### Projection of Burst Layer on Transformation Layer
 
@@ -32,7 +32,7 @@ TS attributes:
 * scope of the TS with regards to bursts (```bscope```)
 * list of ***bursts*** or ***burst parts*** which result in the TS (```bursts```)
 
-See [Burst Projector](https://github.com/mulasik/wta/wiki/Burst-Projector) for more details.
+See [Burst Projector](https://github.com/mulasik/wta/wiki/Burst-Projector) for more details on the projection.
 
 
 See [Key Terms and Their Definitions](https://github.com/mulasik/wta/blob/main/README.md#key-terms-and-their-definitions) for detailed definitions of the terms *text unit*, *segment*, *burst*, *sentence-related scope*, and *burst-related scope*.
