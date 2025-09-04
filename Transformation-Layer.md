@@ -32,6 +32,9 @@ TS attributes:
 * scope of the TS with regards to bursts (```bscope```)
 * list of ***bursts*** or ***burst parts*** which result in the TS (```bursts```)
 
+See [Burst Projector](https://github.com/mulasik/wta/wiki/Burst-Projector) for more details.
+
+
 See [Key Terms and Their Definitions](https://github.com/mulasik/wta/blob/main/README.md#key-terms-and-their-definitions) for detailed definitions of the terms *text unit*, *segment*, *burst*, *sentence-related scope*, and *burst-related scope*.
 
 # Layer Classes
