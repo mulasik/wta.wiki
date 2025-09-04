@@ -165,9 +165,9 @@ class TSDict(TypedDict):
     sscope: str | None
 ```
 
-## ```class TSFactory```
+## ```class TsBuilderFactory```
 
-```TsFactory``` is a class for constructing ```TSBuilder``` (Transforming Sequence Builder) instances from groups of user editing actions.
+```TsBuilderFactory``` is a class for constructing ```TSBuilder``` (Transforming Sequence Builder) instances from groups of user editing actions.
 
 This class is primarily used during the preprocessing stage of text transformation, where raw editing actions are mapped into higher-level Transforming Sequences (TSs). 
 
