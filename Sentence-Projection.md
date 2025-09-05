@@ -145,8 +145,7 @@ Returns a copy with appended text.
 
 `to_text_unit() → Textunit`
 
-Converts the builder to an immutable `Textunit`.  
-**Raises `RuntimeError` if required fields are missing.**
+Converts the builder to an immutable `Textunit`. Raises `RuntimeError` if required fields are missing.
 
 ## ```class TextunitFactory```
 
