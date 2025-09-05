@@ -69,7 +69,7 @@ Returns a formatted string representation of the ```TSBuilder```.
 
 Converts the ```TSBuilder``` to a dictionary representation.
 
-**TypedDict: TSBuilderDict**
+##`TypedDict: TSBuilderDict`
 
 A dictionary representation of a ```TSBuilder ``` instance.
 
@@ -113,7 +113,7 @@ Returns a formatted string representation of the ```TransformingSequence```.
 
 Converts the ```TransformingSequence ``` to a dictionary representation.
 
-**TypedDict: TSDict**
+##`TypedDict: TypedDict: TSDict`
 
 A dictionary representation of a ```TransformingSequence``` instance.
 
