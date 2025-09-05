@@ -90,7 +90,7 @@ Returns a formatted string representation of the ```TSBuilder```.
 
 Converts the ```TSBuilder``` to a dictionary representation.
 
-**TypedDict: TSDict**
+**TypedDict: TSBuilderDict**
 
 A dictionary representation of a ```TSBuilder ``` instance.
 
