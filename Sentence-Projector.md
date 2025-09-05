@@ -4,6 +4,7 @@
 
 ## Classes
 
+### ```class SenTransProjector```
 ### ```class TextunitFactory```
 ### ```class Textunit``` (@dataclass)
 ### ```class ScopeClassifier```
