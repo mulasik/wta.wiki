@@ -57,7 +57,7 @@ Represents an immutable text unit.
 - `ts`: Segment associated with the text unit.
 - `tpsf_id`: ID of the TPSF.
 
-**Methods:**
+**Public Methods:**
 - `__str__()` → `str` – Returns a human-readable representation of the `Textunit`.
 - `to_dict()` → `TextUnitDict` – Converts the `Textunit` to a dictionary representation.
 - `to_json()` → `str` – Serializes the `Textunit` to JSON.
@@ -98,7 +98,7 @@ Represents a mutable builder for creating or modifying `Textunit` instances.
 - `ts`: Segment of the TS associated with the given text unit, if any.
 - `tpsf_id`: Transformation sentence fragment ID.
 
-**Methods:**
+** Public Methods:**
 - `set_state(state: str)` – Sets the state of the text unit.
 - `set_tpsf_id(tpsf_id: int)` – Assigns TPSF id to the text unit.
 - `set_startpos(startpos: int)` – Sets the start position.
@@ -113,7 +113,7 @@ Represents a mutable builder for creating or modifying `Textunit` instances.
 
 `TextunitFactory` is a factory class for generating and managing **TextUnitBuilder** instances. 
 
-**Methods:**
+**Public Methods:**
 
 `run(
     revision_id, 
@@ -140,7 +140,7 @@ Description:
 
 `SScopeClassifier` is a utility class responsible for classifying the **sentence-level scope (SScope)** of a transforming sequence based on its relationship with impacted text units. It helps determine how a transformation affects surrounding sentences or sentence candidates.
 
-*Methods:*
+**Public Methods:**
 
 ```
 run(
