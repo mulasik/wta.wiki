@@ -114,15 +114,39 @@ Represents a mutable builder for creating or modifying `Textunit` instances.
 - `tpsf_id`: Transformation sentence fragment ID.
 
 **Public Methods:**
-- `set_state(state: str)` – Sets the state of the text unit.
-- `set_tpsf_id(tpsf_id: int)` – Assigns TPSF id to the text unit.
-- `set_startpos(startpos: int)` – Sets the start position.
-- `set_endpos(endpos: int)` – Sets the end position.
-- `set_ts(segment: Segment or None)` – Assigns text unit transforming sequence to the text unit (it is a segment of the TS).
-- `copy_with_text(new_text: str)` → `Self` – Returns a copy with new text.
-- `copy_with_appended_text(to_add: str)` → `Self` – Returns a copy with appended text.
-- `to_text_unit()` → `Textunit` – Converts the builder to an immutable `Textunit`.  
-  **Raises `RuntimeError` if required fields are missing.**
+
+`set_state(state: str)`
+
+Sets the state of the text unit.
+
+`set_tpsf_id(tpsf_id: int)`
+
+Assigns TPSF id to the text unit.
+
+`set_startpos(startpos: int)`
+
+Sets the start position.
+
+`set_endpos(endpos: int)`
+
+Sets the end position.
+
+`set_ts(segment: Segment or None)`
+
+Assigns text unit transforming sequence to the text unit (it is a segment of the TS).
+
+`copy_with_text(new_text: str) → Self`
+
+Returns a copy with new text.
+
+`copy_with_appended_text(to_add: str) → Self`
+
+Returns a copy with appended text.
+
+`to_text_unit() → Textunit`
+
+Converts the builder to an immutable `Textunit`.  
+**Raises `RuntimeError` if required fields are missing.**
 
 ## ```class TextunitFactory```
 
@@ -171,7 +195,7 @@ run(
 Determines the sentence scope classification of a transformation sequence.
 
 
-## ```class Segment``` (@dataclass)
+## ```class Segment``` (immutable)
 
 `Segment` represents a subsequence extracted from a transformation sequence associated to one text unit.
 
