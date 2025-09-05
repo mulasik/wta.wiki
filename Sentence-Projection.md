@@ -32,7 +32,7 @@ The projection process involves:
 2. Classifying the scope of the transformation sentence with respect to sentences.
 3. Identifying the structure of the transforming sequence.
 
-**Attributes:**
+**Fields:**
 
 * ```tpsf_id```: ID of the current TPSF
 * ```tpsf_text```: Text content of the current TPSF.
@@ -48,7 +48,7 @@ The projection process involves:
 
 Represents an immutable text unit.
 
-**Attributes:**
+**Fields:**
 - `tu_type`: Type of the text unit.
 - `text`: Text content.
 - `state`: State of the text unit in the pipeline.
@@ -67,29 +67,32 @@ Represents an immutable text unit.
 
 A dictionary representation of a ```Textunit```  instance.
 
-**Attributes:**
-
-- `tu_type`: Type of the text unit.
-- `text`: The text content of the text unit.
-- `state`: The transformation state.
-- `startpos`: Starting position in the original text.
-- `endpos`: Ending position in the original text.
-- `ts`: Segment of the TS associated with the given text unit, if any.
-- `tpsf_id`: Identifier of the TPSF.
+```
+class TextUnitDict(TypedDict):
+    tu_type: str
+    text: str
+    state: str
+    startpos: int
+    endpos: int
+    segment: SegmentDict|None
+    tpsf_id: int
+```
 
 ## `TypedDict TextunitsDict`  
 
 A dictionary representation of a pair of text unit collections before and after transformation.
 
-**Fields:**
-- `previous_textunits`: Text units before transformation.
-- `current_textunits`: Text units after transformation.
+```
+class TextUnitsDict(TypedDict):
+    previous_textunits: list[TextUnitDict]
+    current_textunits: list[TextUnitDict]
+```
 
 ## `class TextunitBuilder` (Mutable)
 
 Represents a mutable builder for creating or modifying `Textunit` instances.
 
-**Attributes:**
+**Fields:**
 - `type`: Type of the text unit.
 - `text`: Text content.
 - `state`: Processing state.
