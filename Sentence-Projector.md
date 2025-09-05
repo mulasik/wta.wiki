@@ -7,4 +7,3 @@
 ## ```class ScopeClassifier```
 ## ```class SegmentFactory```
 ## ```class Segment``` (@dataclass)
-## ```class OperationClassifier```
