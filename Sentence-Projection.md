@@ -58,10 +58,22 @@ Represents an immutable text unit.
 - `tpsf_id`: ID of the TPSF.
 
 **Public Methods:**
-- `__str__()` → `str` – Returns a human-readable representation of the `Textunit`.
-- `to_dict()` → `TextUnitDict` – Converts the `Textunit` to a dictionary representation.
-- `to_json()` → `str` – Serializes the `Textunit` to JSON.
-- `copy_to_builder()` → `TextUnitBuilder` – Creates a mutable `TextUnitBuilder` copy.
+
+`__str__() → str`
+
+Returns a human-readable representation of the `Textunit`.
+
+`to_dict() → TextUnitDict`
+
+Converts the `Textunit` to a dictionary representation.
+
+`to_json() → str` 
+
+Serializes the `Textunit` to JSON.
+
+`copy_to_builder() → TextUnitBuilder`
+
+Creates a mutable `TextUnitBuilder` copy.
 
 ## ```TypedDict TextunitDict```
 
@@ -160,4 +172,33 @@ Determines the sentence scope classification of a transformation sequence.
 
 
 ## ```class Segment``` (@dataclass)
+
+`Segment` represents a subsequence extracted from a transformation sequence associated to one text unit.
+
+**Fields:**
+
+`text`: Text content of the segment.
+`segment_type` – Type/category of the segment (e.g., sentence, word, clause).
+`startpos` – Absolute starting position in the source text.
+`endpos` – Absolute ending position in the source text.
+`relative_startpos` – Position relative to the transformation sequence start.
+`relative_endpos` – Position relative to the transformation sequence end.
+`preceding_pause` – Duration of the pause before this segment (if applicable).
+`following_pause` – Duration of the pause after this segment (if applicable).
+
+## `TypedDict SegmentDict ` 
+
+```
+class SegmentDict(TypedDict):
+    text: str
+    segment_type: str
+    startpos: int | None
+    endpos: int | None
+    relative_startpos: int | None
+    relative_endpos: int | None
+    preceding_pause: float | None
+    following_pause: float | None
+    bursts: list[BurstDict]
+```
+
 ## ```class SegmentFactory```
