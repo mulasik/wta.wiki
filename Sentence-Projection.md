@@ -14,7 +14,7 @@ The main concepts developed to reflect this transformation are:
 * ***sentence-related scope*** of the TS
 * ***text unit transforming sequences*** building the TS
 
-See [Key Terms and Their Definitions](https://github.com/mulasik/wta/blob/main/README.md#key-terms-and-their-definitions) for detailed definitions of the terms *text unit*, *SPSFs*: *sentences* and *sentence candidates*, *interspaces*, *sentence interspaces* and *paragraph interspaces*, *sentence-related scope*, and  *text unit transforming sequence*.
+See [Key Terms and Their Definitions](https://github.com/mulasik/wta/blob/main/README.md#key-terms-and-their-definitions) for detailed definitions of the terms *text unit*, *SPSFs*, *sentences* and *sentence candidates*, *interspaces*, *sentence interspaces* and *paragraph interspaces*, *sentence-related scope*, and  *text unit transforming sequence*.
 
 **Projecting Sentence Layer on Burst Layer**
 
