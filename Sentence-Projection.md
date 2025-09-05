@@ -1,35 +1,124 @@
-# SenTransProjector
+# Theoretical Framework
 
-## Theoretical Framework
+**Projecting Sentence Layer on Transformation Layer**
 
-SenTransProjector is a component for projecting the ***Sentence Layer*** on the ***Transformation Layer***. As a result the Transformation Layer (the ***TPSFs*** and the ***TSs***) are enriched with sentence-related data:
+As a result a projection from ***Sentence Layer*** on ***Transformation Layer***, the ***TPSFs*** and the ***TSs*** are enriched with sentence-related data:
 * the TPSFs are segmented into ***text units*** 
 * the ***sentence-level scope*** of the TSs is defined
-* the TSs are split into ***segments***
+* the TSs are split into ***text unit transforming sequences***
 
-The main concepts building the foundation of the SenTransProjector are:
+The main concepts developed to reflect this transformation are:
 * ***text units*** building the TPSF
-* ***SPSFs***: ***sentences*** and ***sentence candidates***
-* ***interspaces***: ***sentence interspaces*** and ***paragraph interspaces***
+* ***SPSFs***: ***sentences*** and ***sentence candidates*** (subcategories of text units)
+* ***interspaces***: ***sentence interspaces*** and ***paragraph interspaces*** (subcategories of text units)
 * ***sentence-related scope*** of the TS
-* ***segments*** building the TS
+* ***text unit transforming sequences*** building the TS
 
-## Classes
+See [Key Terms and Their Definitions](https://github.com/mulasik/wta/blob/main/README.md#key-terms-and-their-definitions) for detailed definitions of the terms *text unit*, *SPSFs*: *sentences* and *sentence candidates*, *interspaces*, *sentence interspaces* and *paragraph interspaces*, *sentence-related scope*, and  *text unit transforming sequence*.
 
-### ```class SenTransProjector```
-### ```class Textunit``` (@dataclass)
-### ```class TextunitFactory```
-### ```class ScopeClassifier```
-### ```class Segment``` (@dataclass)
-### ```class SegmentFactory```
+**Projecting Sentence Layer on Burst Layer**
 
+*Under construction...*
 
-# SenBurstProjector
+# Classes
 
-## Theoretical Framework
+## ```class SenTransProjector```
 
-To be developed
+The ```class SenTransProjector``` projects a sentence layer onto a transformation layer. It orchestrates the process of mapping sentence-level structures to transformation-level representations.
 
-## Classes
+The projection process involves:
+1. Extracting current, previous, and deleted text units.
+2. Classifying the scope of the transformation sentence with respect to sentences.
+3. Extracting text unit transforming sequences.
 
-To be implemented
+**Attributes:**
+
+* ```tpsf_id```: ID of the current TPSF
+* ```tpsf_text```: Text content of the current TPSF.
+* ```tsb```: Transformation sentence builder.
+* ```prev_tpsf```: Previous TPSF, if any.
+* ```tubs_current```: List of text units extracted from the current TPSF.
+* ```deleted_tubs```: List of deleted text units.
+* ```sscope```: Sentence scope classification result.
+* ```structure```: Segments building the TS, each segment is associated with one text unit.
+* ```replaced_structure```: List of replaced segments of the TS (only relevant for REPL transformations).
+
+## ```class Textunit``` (immutable)
+
+Represents an immutable text unit.
+
+**Attributes:**
+- `tu_type`: Type of the text unit.
+- `text`: Text content.
+- `state`: State of the text unit in the pipeline.
+- `startpos`: Start position in the text.
+- `endpos`: End position in the text.
+- `ts`: Segment associated with the text unit.
+- `tpsf_id`: ID of the TPSF.
+
+**Methods:**
+- `__str__()` → `str` – Returns a human-readable representation of the `Textunit`.
+- `to_dict()` → `TextUnitDict` – Converts the `Textunit` to a dictionary representation.
+- `to_json()` → `str` – Serializes the `Textunit` to JSON.
+- `copy_to_builder()` → `TextUnitBuilder` – Creates a mutable `TextUnitBuilder` copy.
+
+## ```TypedDict TextunitDict```
+
+A dictionary representation of a ```Textunit```  instance.
+
+**Attributes:**
+
+- `tu_type`: Type of the text unit.
+- `text`: The text content of the text unit.
+- `state`: The transformation state.
+- `startpos`: Starting position in the original text.
+- `endpos`: Ending position in the original text.
+- `ts`: Segment of the TS associated with the given text unit, if any.
+- `tpsf_id`: Identifier of the TPSF.
+
+## `TypedDict TextunitsDict`  
+
+A dictionary representation of a pair of text unit collections before and after transformation.
+
+**Fields:**
+- `previous_textunits`: Text units before transformation.
+- `current_textunits`: Text units after transformation.
+
+## `enum.IntEnum: TextunitType `  
+
+Defines the possible types of text units.
+
+**Members:**
+- `SEN` – Sentence
+- `SIN` – Sentence Interspace (e.g., whitespace or newline between sentences)
+- `SEC` – Sentence Candidate (incomplete sentence)
+- `PIN` – Paragraph Interspace (e.g., tab, newline, return, vertical tab)
+
+## `class TextunitBuilder` (Mutable)
+
+Represents a mutable builder for creating or modifying `Textunit` instances.
+
+**Attributes:**
+- `type`: Type of the text unit.
+- `text`: Text content.
+- `state`: Processing state.
+- `startpos`: Start position.
+- `endpos`: End position.
+- `ts`: Segment of the TS associated with the given text unit, if any.
+- `tpsf_id`: Transformation sentence fragment ID.
+
+**Methods:**
+- `set_state(state: str)` – Sets the state of the text unit.
+- `set_tpsf_id(tpsf_id: int)` – Assigns TPSF id to the text unit.
+- `set_startpos(startpos: int)` – Sets the start position.
+- `set_endpos(endpos: int)` – Sets the end position.
+- `set_ts(segment: Segment or None)` – Assigns text unit transforming sequence to the text unit (it is a segment of the TS).
+- `copy_with_text(new_text: str)` → `Self` – Returns a copy with new text.
+- `copy_with_appended_text(to_add: str)` → `Self` – Returns a copy with appended text.
+- `to_text_unit()` → `Textunit` – Converts the builder to an immutable `Textunit`.  
+  **Raises `RuntimeError` if required fields are missing.**
+
+## ```class TextunitFactory```
+## ```class ScopeClassifier```
+## ```class Segment``` (@dataclass)
+## ```class SegmentFactory```
