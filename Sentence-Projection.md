@@ -121,7 +121,7 @@ Represents a mutable builder for creating or modifying `Textunit` instances.
     prev_tpsf, 
     replaced_text, 
     settings
-    ) -> tuple[list[TextUnitBuilder], list[TextUnitBuilder], list[TextUnitBuilder]]`
+) -> tuple[list[TextUnitBuilder], list[TextUnitBuilder], list[TextUnitBuilder]]`
 
 Generates a list of current, previous, and deleted text units.
 
@@ -135,6 +135,23 @@ Description:
 * Ensures proper segmentation consistency.
 
 
-## ```class ScopeClassifier```
+## ```class SScopeClassifier```
+
+`SScopeClassifier` is a utility class responsible for classifying the **sentence-level scope (SScope)** of a transforming sequence based on its relationship with impacted text units. It helps determine how a transformation affects surrounding sentences or sentence candidates.
+
+*Methods:*
+
+```
+run(
+   ts_text: str,
+   ts_label: str,
+   textunits: list[TextUnitBuilder],
+   deleted_tus: list[TextUnitBuilder],
+) -> str
+```
+
+Determines the sentence scope classification of a transformation sequence.
+
+
 ## ```class Segment``` (@dataclass)
 ## ```class SegmentFactory```
