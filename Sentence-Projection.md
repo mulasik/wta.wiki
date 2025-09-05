@@ -221,7 +221,6 @@ class SegmentDict(TypedDict):
     relative_endpos: int | None
     preceding_pause: float | None
     following_pause: float | None
-    bursts: list[BurstDict]
 ```
 
 ## ```class SegmentFactory```
