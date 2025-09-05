@@ -163,7 +163,7 @@ class TSDict(TypedDict):
 
 **Public Methods:**
 
-**```run(action_groups: dict[str, list[Action]], settings: Settings) -> list[TransformingSequence]```**
+**```run(action_groups: dict[str, list[Action]]) -> list[TransformingSequence]```**
 
 Builds a fully populated ```TSBuilder``` object for each action group and appends it to the result list.
 
