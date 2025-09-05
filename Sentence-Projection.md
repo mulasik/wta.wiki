@@ -98,7 +98,7 @@ Represents a mutable builder for creating or modifying `Textunit` instances.
 - `ts`: Segment of the TS associated with the given text unit, if any.
 - `tpsf_id`: Transformation sentence fragment ID.
 
-** Public Methods:**
+**Public Methods:**
 - `set_state(state: str)` – Sets the state of the text unit.
 - `set_tpsf_id(tpsf_id: int)` – Assigns TPSF id to the text unit.
 - `set_startpos(startpos: int)` – Sets the start position.
@@ -115,14 +115,16 @@ Represents a mutable builder for creating or modifying `Textunit` instances.
 
 **Public Methods:**
 
-`run(
+```
+run(
     revision_id, 
     tpsf_text, 
     tsb, 
     prev_tpsf, 
     replaced_text, 
     settings
-) -> tuple[list[TextUnitBuilder], list[TextUnitBuilder], list[TextUnitBuilder]]`
+) -> tuple[list[TextUnitBuilder], list[TextUnitBuilder], list[TextUnitBuilder]]
+```
 
 Generates a list of current, previous, and deleted text units.
 
