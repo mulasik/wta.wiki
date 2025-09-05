@@ -211,7 +211,7 @@ Determines the sentence scope classification of a transformation sequence.
 
 **Public Methods:**
 
-`set_following_pause(following_pause)
+`set_following_pause(following_pause)`
 
 Updates the following pause of the segment.
 
