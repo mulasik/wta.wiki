@@ -138,11 +138,11 @@ Generates a list of current, previous, and deleted text units.
 Description:
 
 * Splits input text into sentences using the NLP model.
-* Splits, merges, and adjusts text units according to transformation rules.
-* Aligns current and previous text units, assigning states such as NEW, MOD, DEL, MER, SPLIT, UNC_PRE, and UNC_POST.
-* Assigns TPSF revision IDs to each text unit.
+* Transforms the sentences extracted by the NLP model into text units of a corresponding type. All text unit types are listed in the ```class TUTypes``` in the module ```names.py```.
+* Assigns states to text units. All states are listed in the ```class TUStates``` in the module ```names.py```.
+* Assigns TPSF ID to each text unit.
+* Detects merges and splits of text units.
 * Ensures proper segmentation consistency.
-* Tracks impacted, merged, split, and deleted text units for each TPSF revision.
 
 
 ## ```class ScopeClassifier```
