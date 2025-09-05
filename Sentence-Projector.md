@@ -17,11 +17,12 @@ The main concepts building the foundation of the SenTransProjector are:
 ## Classes
 
 ### ```class SenTransProjector```
-### ```class TextunitFactory```
 ### ```class Textunit``` (@dataclass)
+### ```class TextunitFactory```
 ### ```class ScopeClassifier```
-### ```class SegmentFactory```
 ### ```class Segment``` (@dataclass)
+### ```class SegmentFactory```
+
 
 # SenBurstProjector
 
