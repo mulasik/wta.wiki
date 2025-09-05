@@ -12,20 +12,9 @@ See [Key Terms and Their Definitions](https://github.com/mulasik/wta/blob/main/R
 
 ## Layers Projection
 
-The Sentence and Burst Layers are projected on the Transformation Layer. As a result the *transforming sequence* and the *TPSF* are enriched with further information.
+The ***Sentence Layer*** and ***Burst Layer*** are projected on the Transformation Layer. As a result the transforming sequence and the TPSF are enriched with further information.
 
-See [Sentence Projector](https://github.com/mulasik/wta/wiki/Sentence-Projector) for more details on the projection.
-
-### Projection of Burst Layer on Transformation Layer
-
-TS attributes:
-* ***burst-related scope*** of the TS (```bscope```)
-* list of ***bursts*** or ***burst parts*** which result in the TS (```bursts```)
-
-See [Burst Projector](https://github.com/mulasik/wta/wiki/Burst-Projector) for more details on the projection.
-
-
-See [Key Terms and Their Definitions](https://github.com/mulasik/wta/blob/main/README.md#key-terms-and-their-definitions) for detailed definitions of the terms *text unit*, *segment*, *burst*, *burst part*, *sentence-related scope*, and *burst-related scope*.
+See [Sentence Projector](https://github.com/mulasik/wta/wiki/Sentence-Projector) for more details on the projection of sentence layer on the and [Burst Projector](https://github.com/mulasik/wta/wiki/Burst-Projector) for more details on the projection of the Burst Layer on the Transformation Layer.
 
 # Classes
 
