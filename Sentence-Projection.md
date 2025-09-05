@@ -177,14 +177,14 @@ Determines the sentence scope classification of a transformation sequence.
 
 **Fields:**
 
-`text`: Text content of the segment.
-`segment_type` – Type/category of the segment (e.g., sentence, word, clause).
-`startpos` – Absolute starting position in the source text.
-`endpos` – Absolute ending position in the source text.
-`relative_startpos` – Position relative to the transformation sequence start.
-`relative_endpos` – Position relative to the transformation sequence end.
-`preceding_pause` – Duration of the pause before this segment (if applicable).
-`following_pause` – Duration of the pause after this segment (if applicable).
+* `text`: Text content of the segment.
+* `segment_type`: Type/category of the segment (e.g., sentence, word, clause).
+* `startpos`: Absolute starting position in the source text.
+* `endpos`: Absolute ending position in the source text.
+* `relative_startpos`: Position relative to the transformation sequence start.
+* `relative_endpos`: Position relative to the transformation sequence end.
+* `preceding_pause`: Duration of the pause before this segment (if applicable).
+* `following_pause`: Duration of the pause after this segment (if applicable).
 
 ## `TypedDict SegmentDict ` 
 
