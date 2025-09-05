@@ -9,3 +9,10 @@ Determine the burst-level scope (```bscope```), based on pauses and the number o
 * ```MULTI_PBURST```: Transformation spans more than two *P-Bursts*.
 * ```NO_PBURST```: No pause above threshold detected (the transformation is an *R-Burst*).
 * ```UNK```: Unknown scope.
+
+
+## Projection of Burst Layer on Transformation Layer
+
+TS attributes:
+* ***burst-related scope*** of the TS (```bscope```)
+* list of ***bursts*** or ***burst parts*** which result in the TS (```bursts```)
