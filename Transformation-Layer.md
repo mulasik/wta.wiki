@@ -18,7 +18,7 @@ See [Sentence Projector](https://github.com/mulasik/wta/wiki/Sentence-Projector)
 
 # Classes
 
-## ```class TSBuilder``` (frozen dataclass)
+## ```class TSBuilder``` (immutable)
 
 The ```class TSBuilder``` stores basic data on the transformation retrieved directly from a keystroke log file required for generating objects of type ```TransformingSequence```.
 
@@ -85,7 +85,7 @@ class TSBuilderDict(TypedDict):
     following_pause: float
 ```
 
-## class TransformingSequence (frozen dataclass)
+## class TransformingSequence (immutable)
 
 **Fields:**
 
@@ -142,7 +142,11 @@ class TSDict(TypedDict):
 
 **Public Methods:**
 
-**```run(action_groups: dict[str, list[Action]]) -> list[TransformingSequence]```**
+```
+run(
+   action_groups: dict[str, list[Action]]
+) -> list[TransformingSequence]
+```
 
 Builds a fully populated ```TSBuilder``` object for each action group and appends it to the result list.
 
@@ -208,7 +212,12 @@ It recognizes the following TS types:
 
 **Public Methods:**
 
-**```run(tss: list[TransformingSequence], settings: Settings) -> list[Tpsf]```**
+```
+run(
+   tss: list[TransformingSequence], 
+   settings: Settings
+) -> list[Tpsf]
+```
 
 Generates a list of ```Tpsf``` objects from a list of transforming sequences. The list of ```Tpsf``` objects builds the text history.
 
@@ -224,6 +233,10 @@ Processing Steps:
 
 **Public Methods:**
 
-***```filter_tpsfs(tpsfs: list[Tpsf]) -> list[Tpsf]```***
+```
+filter_tpsfs(
+   tpsfs: list[Tpsf]
+) -> list[Tpsf]
+```
 
 Filters a list of TPSFs, keeping only those marked as relevant.
