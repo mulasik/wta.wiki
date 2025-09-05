@@ -1,9 +1,17 @@
-# Theoretical Framework
+# SenTransProjector
 
-# Classes
+## Theoretical Framework
 
-## ```class TextunitFactory```
-## ```class Textunit``` (@dataclass)
-## ```class ScopeClassifier```
-## ```class SegmentFactory```
-## ```class Segment``` (@dataclass)
+## Classes
+
+### ```class TextunitFactory```
+### ```class Textunit``` (@dataclass)
+### ```class ScopeClassifier```
+### ```class SegmentFactory```
+### ```class Segment``` (@dataclass)
+
+# SenBurstProjector
+
+## Theoretical Framework
+
+## Classes
