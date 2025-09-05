@@ -238,3 +238,35 @@ class SegmentDict(TypedDict):
 ```
 
 ## ```class SegmentFactory```
+
+The `SegmentFactory` and its specialized subclasses (`DelTSSegmenter` and `ReplTSSegmenter`) are responsible for generating `Segment` objects from transforming sequences and text units.
+
+**Fields:**
+
+- `tpsf_id` — Identifier of the TPSF to which this segmentation belongs.
+- `tpsf_text` — Current text of the TPSF.
+- `ts` — Transforming sequence defining the text change.
+- `sscope` — Sentence scope of the transformation (`SEN`, `IN_SEN`, `CROSS_SEN`, etc.).
+- `textunits` — Current text units in the TPSF.
+- `impacted_tus_prev` — Impacted text units from the previous TPSF.
+- `prev_tpsf_text` — Previous TPSF text (if applicable).
+- `impacted_tus` — List of text units from `textunits` whose state is one of:
+  - `TUState.MOD`
+  - `TUState.NEW`
+  - `TUState.MER`
+  - `TUState.SPLIT`
+- `spsfs` — List of text units from `textunits` where `tu_type` is:
+  - `TUTypes.SEN`
+  - `TUTypes.SEC`
+- `impacted_spsfs_prev` — List of previous impacted text units (`impacted_tus_prev`) where `tu_type` is:
+  - `TUTypes.SEN`
+  - `TUTypes.SEC`
+- `modified_spsfs` — Subset of `spsfs` whose state is one of:
+  - `TUState.MOD`
+  - `TUState.MER`
+  - `TUState.SPLIT`
+- `new_spsfs` — Subset of `spsfs` whose state is:
+  - `TUState.NEW`
+- `impacted_spsfs` — Combination of:
+  - `self.modified_spsfs`
+  - `self.new_spsfs`
