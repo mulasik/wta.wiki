@@ -61,11 +61,11 @@ to_transforming_sequence(
 
 Assembles and returns a fully populated ```TransformingSequence```.
 
-**```__str__() -> str```**
+```__str__() -> str```
 
 Returns a formatted string representation of the ```TSBuilder```.
 
-**```to_dict() -> TSDict```**
+```to_dict() -> TSDict```
 
 Converts the ```TSBuilder``` to a dictionary representation.
 
@@ -105,11 +105,11 @@ class TSBuilderDict(TypedDict):
 
 **Public Methods:**
 
-**```__str__() -> str```**
+```__str__() -> str```
 
 Returns a formatted string representation of the ```TransformingSequence```.
 
-**```to_dict() -> TSDict```**
+```to_dict() -> TSDict```
 
 Converts the ```TransformingSequence ``` to a dictionary representation.
 
@@ -176,11 +176,11 @@ The ```Tpsf class``` represents a TPSF. It encapsulates a single version of text
 
 **Public Methods:**
 
-**```__str__(self) -> str```**
+```__str__(self) -> str```
 
 Returns a formatted string representation of the TPSF.
 
-**```to_dict(self) -> TpsfDict```**
+```to_dict(self) -> TpsfDict```
 
 Serializes the TPSF into a TpsfDict structure.
 
