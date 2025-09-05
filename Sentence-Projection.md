@@ -12,7 +12,8 @@ The main concepts developed to reflect this transformation are:
 * ***SPSFs***: ***sentences*** and ***sentence candidates*** (subcategories of text units)
 * ***interspaces***: ***sentence interspaces*** and ***paragraph interspaces*** (subcategories of text units)
 * ***sentence-related scope*** of the TS
-* ***text unit transforming sequences*** building the TS
+* ***transforming sequence structure*** which reflects text units impacted by the TS
+* ***text unit transforming sequences*** associated with the impacted text units
 
 See [Key Terms and Their Definitions](https://github.com/mulasik/wta/blob/main/README.md#key-terms-and-their-definitions) for detailed definitions of the terms *text unit*, *SPSFs*, *sentences* and *sentence candidates*, *interspaces*, *sentence interspaces* and *paragraph interspaces*, *sentence-related scope*, *transforming sequence structure*, and  *text unit transforming sequence*.
 
