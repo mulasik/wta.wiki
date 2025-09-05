@@ -209,6 +209,20 @@ Determines the sentence scope classification of a transformation sequence.
 * `preceding_pause`: Duration of the pause before this segment (if applicable).
 * `following_pause`: Duration of the pause after this segment (if applicable).
 
+**Public Methods:**
+
+`set_following_pause(following_pause)
+
+Updates the following pause of the segment.
+
+`to_dict()`
+
+Converts the segment into a serializable dictionary format.
+
+`__str__()`
+
+Returns a detailed string representation of the segment.
+
 ## `TypedDict SegmentDict ` 
 
 ```
