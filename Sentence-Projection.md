@@ -84,16 +84,6 @@ A dictionary representation of a pair of text unit collections before and after 
 - `previous_textunits`: Text units before transformation.
 - `current_textunits`: Text units after transformation.
 
-## `enum.IntEnum: TextunitType `  
-
-Defines the possible types of text units.
-
-**Members:**
-- `SEN` – Sentence
-- `SIN` – Sentence Interspace (e.g., whitespace or newline between sentences)
-- `SEC` – Sentence Candidate (incomplete sentence)
-- `PIN` – Paragraph Interspace (e.g., tab, newline, return, vertical tab)
-
 ## `class TextunitBuilder` (Mutable)
 
 Represents a mutable builder for creating or modifying `Textunit` instances.
