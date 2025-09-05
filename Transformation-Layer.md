@@ -14,16 +14,6 @@ See [Key Terms and Their Definitions](https://github.com/mulasik/wta/blob/main/R
 
 The Sentence and Burst Layers are projected on the Transformation Layer. As a result the *transforming sequence* and the *TPSF* are enriched with further information.
 
-### Projection of Sentence Layer on Transformation Layer
-
-TPSF attributes:
-* list of ***text units*** which the given TPSF is composed of
-
-TS attributes:
-* ***sentence-related scope*** of the TS (```sscope```)
-* list of ***segments*** (sentences or sentence parts) building the TS (```segments```)
-* list of ***segments*** (sentences or sentence parts) replaced as result of a replacement operation (```replaced_segments```)
-
 See [Sentence Projector](https://github.com/mulasik/wta/wiki/Sentence-Projector) for more details on the projection.
 
 ### Projection of Burst Layer on Transformation Layer
