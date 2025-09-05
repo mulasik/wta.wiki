@@ -50,13 +50,13 @@ All possible TSLabels are listed in a ```class TSLabels``` in the module ```name
 
 ```
 to_transforming_sequence(
-            self,
-            removed_text: str,
-            sscope: str,
-            segments: list[Segment],
-            replaced_segments: list[Segment],
-            settings: Settings
-        ) -> TransformingSequence
+        self,
+        removed_text: str,
+        sscope: str,
+        segments: list[Segment],
+        replaced_segments: list[Segment],
+        settings: Settings
+) -> TransformingSequence
 ```
 
 Assembles and returns a fully populated ```TransformingSequence```.
