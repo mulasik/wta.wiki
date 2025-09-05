@@ -1,6 +1,6 @@
-# Projector Theoretical Framework
+# Theoretical Framework
 
-# Projector Classes
+# Classes
 
 ## ```class TextunitFactory```
 ## ```class Textunit``` (@dataclass)
