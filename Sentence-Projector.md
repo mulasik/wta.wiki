@@ -14,4 +14,8 @@
 
 ## Theoretical Framework
 
+To be developed
+
 ## Classes
+
+To be implemented
