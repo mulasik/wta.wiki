@@ -14,7 +14,7 @@ The main concepts developed to reflect this transformation are:
 * ***sentence-related scope*** of the TS
 * ***text unit transforming sequences*** building the TS
 
-See [Key Terms and Their Definitions](https://github.com/mulasik/wta/blob/main/README.md#key-terms-and-their-definitions) for detailed definitions of the terms *text unit*, *SPSFs*, *sentences* and *sentence candidates*, *interspaces*, *sentence interspaces* and *paragraph interspaces*, *sentence-related scope*, and  *text unit transforming sequence*.
+See [Key Terms and Their Definitions](https://github.com/mulasik/wta/blob/main/README.md#key-terms-and-their-definitions) for detailed definitions of the terms *text unit*, *SPSFs*, *sentences* and *sentence candidates*, *interspaces*, *sentence interspaces* and *paragraph interspaces*, *sentence-related scope*, *transforming sequence structure*, and  *text unit transforming sequence*.
 
 **Projecting Sentence Layer on Burst Layer**
 
@@ -29,7 +29,7 @@ The ```class SenTransProjector``` projects a sentence layer onto a transformatio
 The projection process involves:
 1. Extracting current, previous, and deleted text units.
 2. Classifying the scope of the transformation sentence with respect to sentences.
-3. Extracting text unit transforming sequences.
+3. Identifying the structure of the transforming sequence.
 
 **Attributes:**
 
@@ -119,6 +119,32 @@ Represents a mutable builder for creating or modifying `Textunit` instances.
   **Raises `RuntimeError` if required fields are missing.**
 
 ## ```class TextunitFactory```
+
+`TextunitFactory` is a factory class for generating and managing **TextUnitBuilder** instances. 
+
+**Methods:**
+
+`run(
+    revision_id, 
+    tpsf_text, 
+    tsb, 
+    prev_tpsf, 
+    replaced_text, 
+    settings
+    ) -> tuple[list[TextUnitBuilder], list[TextUnitBuilder], list[TextUnitBuilder]]`
+
+Generates a list of current, previous, and deleted text units.
+
+Description:
+
+* Splits input text into sentences using the NLP model.
+* Splits, merges, and adjusts text units according to transformation rules.
+* Aligns current and previous text units, assigning states such as NEW, MOD, DEL, MER, SPLIT, UNC_PRE, and UNC_POST.
+* Assigns TPSF revision IDs to each text unit.
+* Ensures proper segmentation consistency.
+* Tracks impacted, merged, split, and deleted text units for each TPSF revision.
+
+
 ## ```class ScopeClassifier```
 ## ```class Segment``` (@dataclass)
 ## ```class SegmentFactory```
