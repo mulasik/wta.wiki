@@ -1,4 +1,4 @@
-# Layer Theoretical Framework
+# Theoretical Framework
 
 ## Main Concepts
 
@@ -37,7 +37,7 @@ See [Burst Projector](https://github.com/mulasik/wta/wiki/Burst-Projector) for m
 
 See [Key Terms and Their Definitions](https://github.com/mulasik/wta/blob/main/README.md#key-terms-and-their-definitions) for detailed definitions of the terms *text unit*, *segment*, *burst*, *burst part*, *sentence-related scope*, and *burst-related scope*.
 
-# Layer Classes
+# Classes
 
 ## ```class TSBuilder``` (frozen dataclass)
 
