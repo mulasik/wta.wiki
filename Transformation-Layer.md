@@ -1,6 +1,6 @@
 # Theoretical Framework
 
-## Main Concepts
+**Main Concepts**
 
 The Transformation Layer is the first layer generated in the processing pipeline. Its main theoretical concepts are:
 
@@ -10,7 +10,7 @@ The Transformation Layer is the first layer generated in the processing pipeline
 
 See [Key Terms and Their Definitions](https://github.com/mulasik/wta/blob/main/README.md#key-terms-and-their-definitions) for detailed definitions of the terms *transforming sequence*, *TPSF*, and *text history*.
 
-## Layers Projection
+**Layers Projection**
 
 The ***Sentence Layer*** and ***Burst Layer*** are projected on the Transformation Layer. As a result the transforming sequence and the TPSF are enriched with further information.
 
