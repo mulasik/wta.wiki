@@ -7,6 +7,16 @@
 * ***preceding pause***
 * ***following pause***
 
+*Under development:* As a result of projecting BL on TL the TS segments will be enriched with the following information:
+* `preceding_pause`: Duration of the pause before TS segment (if applicable).
+* `following_pause`: Duration of the pause after TS segment (if applicable).
+
+**Public Methods:**
+
+`set_following_pause(following_pause)`
+
+Updates the following pause of the segment.
+
 ## Classes
 
 ## ```class BL2TLProjector```
