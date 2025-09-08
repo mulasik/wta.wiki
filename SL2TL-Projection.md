@@ -48,7 +48,6 @@ Represents an immutable text unit.
 - `state`: State of the text unit in the pipeline.
 - `startpos`: Start position in the text.
 - `endpos`: End position in the text.
-- `ts`: Segment associated with the text unit.
 - `tpsf_id`: ID of the TPSF.
 
 **Public Methods:**
@@ -80,7 +79,6 @@ class TextUnitDict(TypedDict):
     state: str
     startpos: int
     endpos: int
-    segment: SegmentDict|None
     tpsf_id: int
 ```
 
@@ -104,7 +102,6 @@ Represents a mutable builder for creating or modifying `Textunit` instances.
 - `state`: Processing state.
 - `startpos`: Start position.
 - `endpos`: End position.
-- `ts`: Segment of the TS associated with the given text unit, if any.
 - `tpsf_id`: TPSF ID.
 
 **Public Methods:**
@@ -124,10 +121,6 @@ Sets the start position.
 `set_endpos(endpos: int)`
 
 Sets the end position.
-
-`set_ts(segment: Segment or None)`
-
-Assigns the TS segment to the text unit.
 
 `copy_with_text(new_text: str) → Self`
 
@@ -200,14 +193,8 @@ Determines the sentence scope classification of a transformation sequence.
 * `endpos`: Absolute ending position in the source text.
 * `relative_startpos`: Position relative to the transformation sequence start.
 * `relative_endpos`: Position relative to the transformation sequence end.
-* `preceding_pause`: Duration of the pause before this segment (if applicable).
-* `following_pause`: Duration of the pause after this segment (if applicable).
 
 **Public Methods:**
-
-`set_following_pause(following_pause)`
-
-Updates the following pause of the segment.
 
 `to_dict()`
 
