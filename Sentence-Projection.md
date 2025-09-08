@@ -225,7 +225,7 @@ Returns a detailed string representation of the segment.
 ## `TypedDict SegmentDict ` 
 
 ```
-class SegmentDict(TypedDict):
+class TSSegmentDict(TypedDict):
     text: str
     segment_type: str
     startpos: int | None
