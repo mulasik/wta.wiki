@@ -11,10 +11,10 @@ The main concepts developed to reflect this transformation are:
 * ***text units*** building the TPSF (***TPSF structure***)
 * ***sentences*** and ***sentence candidates*** (subcategories of text units)
 * ***sentence interspaces*** and ***paragraph interspaces*** (subcategories of text units)
-* ***sentence-related scope*** of the TS
+* ***sentence-level scope*** of the TS
 * ***segments*** building the TS
 
-See [Key Terms and Their Definitions](https://github.com/mulasik/wta/blob/main/README.md#key-terms-and-their-definitions) for detailed definitions of the terms *text unit*, *sentence* and *sentence candidate*, *sentence interspace* and *paragraph interspace*, *sentence-related scope*, *transforming sequence segment*.
+See [Key Terms and Their Definitions](https://github.com/mulasik/wta/blob/main/README.md#key-terms-and-their-definitions) for detailed definitions of the terms *text unit*, *sentence* and *sentence candidate*, *sentence interspace* and *paragraph interspace*, *sentence-level scope*, *transforming sequence segment*.
 
 **Projecting Sentence Layer on Burst Layer**
 
