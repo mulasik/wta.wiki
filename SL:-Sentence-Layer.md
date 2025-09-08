@@ -11,6 +11,6 @@ See [Key Terms and Their Definitions](https://github.com/mulasik/wta/blob/main/R
 
 ## ```class SpsfBuilder``` (mutable)
 ## ```class Spsf``` (immutable)
-## `TypedDict SpsfDict
+## `TypedDict SpsfDict`
 ## ```class SentenceHistoryFactory```
 ## ```class SentenceHistory``` (immutable)
