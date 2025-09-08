@@ -194,7 +194,7 @@ Determines the sentence scope classification of a transformation sequence.
 
 ## ```class TSSegment``` (immutable)
 
-`Segment` represents a subsequence extracted from a transformation sequence associated to one text unit.
+`TSSegment` represents a subsequence extracted from a transformation sequence associated to one text unit.
 
 **Fields:**
 
@@ -221,7 +221,7 @@ Converts the segment into a serializable dictionary format.
 
 Returns a detailed string representation of the segment.
 
-## `TypedDict SegmentDict ` 
+## `TypedDict TSSegmentDict ` 
 
 ```
 class TSSegmentDict(TypedDict):
