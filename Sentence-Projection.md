@@ -193,7 +193,7 @@ run(
 Determines the sentence scope classification of a transformation sequence.
 
 
-## ```class Segment``` (immutable)
+## ```class TSSegment``` (immutable)
 
 `Segment` represents a subsequence extracted from a transformation sequence associated to one text unit.
 
