@@ -2,5 +2,5 @@
 
 ## Classes
 
-### ```class BurstFactory```
 ### ```class Burst``` (immutable)
+### ```class BurstFactory```
