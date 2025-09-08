@@ -113,7 +113,7 @@ Returns a formatted string representation of the ```TransformingSequence```.
 
 Converts the ```TransformingSequence ``` to a dictionary representation.
 
-## `TypedDict: TypedDict: TSDict`
+## `TypedDict: TSDict`
 
 A dictionary representation of a ```TransformingSequence``` instance.
 
