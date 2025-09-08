@@ -214,8 +214,6 @@ class TSSegmentDict(TypedDict):
     endpos: int | None
     relative_startpos: int | None
     relative_endpos: int | None
-    preceding_pause: float | None
-    following_pause: float | None
 ```
 
 ## ```class TSSegmenter```
