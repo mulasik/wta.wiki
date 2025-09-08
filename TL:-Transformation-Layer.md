@@ -14,7 +14,7 @@ See [Key Terms and Their Definitions](https://github.com/mulasik/wta/blob/main/R
 
 The ***Sentence Layer*** and ***Burst Layer*** are projected on the Transformation Layer. As a result the transforming sequence and the TPSF are enriched with further information.
 
-See [SL2TL Projection](https://github.com/mulasik/wta/wiki/SL2TL-Projection) for more details on the projection of sentence layer on the Transformation Layer and [BL2TL Projection](https://github.com/mulasik/wta/wiki/BL2TL-Projection) for more details on the projection of the Burst Layer on the Transformation Layer.
+See [SL2TL Projection](https://github.com/mulasik/wta/wiki/SL2TL-Projection) for more details on the projection of Sentence Layer on the Transformation Layer and [BL2TL Projection](https://github.com/mulasik/wta/wiki/BL2TL-Projection) for more details on the projection of the Burst Layer on the Transformation Layer.
 
 # Classes
 
