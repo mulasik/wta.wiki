@@ -1,6 +1,6 @@
 ## Theoretical Framework
 
-As a result of projecting BL on SL the text units are enriched with the following information:
+*Under development:* As a result of projecting BL on SL the text units will be enriched with the following information:
 * ***burst*** list
 * ***pause*** list
 * ***pre-sententional pause***
@@ -8,4 +8,4 @@ As a result of projecting BL on SL the text units are enriched with the followin
 
 ## Classes
 
-Under construction.
+*Under construction.*
