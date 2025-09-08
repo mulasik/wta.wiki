@@ -1,2 +1,7 @@
-# ```class BurstFactory```
-# ```class Burst``` (@dataclass)
+
+## Theoretical Framework
+
+## Classes
+
+### ```class BurstFactory```
+#### ```class Burst``` (immutable)
