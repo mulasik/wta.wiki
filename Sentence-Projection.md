@@ -5,21 +5,20 @@
 As a result a projection from ***Sentence Layer*** on ***Transformation Layer***, the ***TPSFs*** and the ***TSs*** are enriched with sentence-related data:
 * the TPSFs are segmented into ***text units*** 
 * the ***sentence-level scope*** of the TSs is defined
-* the TSs are split into ***text unit transforming sequences***
+* the TS are split into ***segments*** corresponding to text units
 
 The main concepts developed to reflect this transformation are:
-* ***text units*** building the TPSF
-* ***SPSFs***: ***sentences*** and ***sentence candidates*** (subcategories of text units)
-* ***interspaces***: ***sentence interspaces*** and ***paragraph interspaces*** (subcategories of text units)
+* ***text units*** building the TPSF (***TPSF structure***)
+* ***sentences*** and ***sentence candidates*** (subcategories of text units)
+* ***sentence interspaces*** and ***paragraph interspaces*** (subcategories of text units)
 * ***sentence-related scope*** of the TS
-* ***transforming sequence structure*** which reflects text units impacted by the TS
-* ***text unit transforming sequences*** associated with the impacted text units
+* ***segments*** building the TS
 
-See [Key Terms and Their Definitions](https://github.com/mulasik/wta/blob/main/README.md#key-terms-and-their-definitions) for detailed definitions of the terms *text unit*, *SPSFs*, *sentences* and *sentence candidates*, *interspaces*, *sentence interspaces* and *paragraph interspaces*, *sentence-related scope*, *transforming sequence structure*, and  *text unit transforming sequence*.
+See [Key Terms and Their Definitions](https://github.com/mulasik/wta/blob/main/README.md#key-terms-and-their-definitions) for detailed definitions of the terms *text unit*, *sentence* and *sentence candidate*, *sentence interspace* and *paragraph interspace*, *sentence-related scope*, *transforming sequence segment*.
 
 **Projecting Sentence Layer on Burst Layer**
 
-*Under construction...*
+*Planned for future releases.*
 
 # Classes
 
