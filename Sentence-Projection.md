@@ -28,8 +28,8 @@ The ```class SenTransProjector``` projects a sentence layer onto a transformatio
 
 The projection process involves:
 1. Extracting current, previous, and deleted text units.
-2. Classifying the scope of the transformation sentence with respect to sentences.
-3. Identifying the structure of the transforming sequence.
+2. Classifying the scope of the TS with respect to sentences.
+3. Identifying the segments of the TS.
 
 **Fields:**
 
@@ -40,15 +40,15 @@ The projection process involves:
 * ```tubs_current```: List of text units extracted from the current TPSF.
 * ```deleted_tubs```: List of deleted text units.
 * ```sscope```: Sentence scope classification result.
-* ```structure```: Segments building the TS, each segment is associated with one text unit.
-* ```replaced_structure```: List of replaced segments of the TS (only relevant for REPL transformations).
+* ```ts_segments```: Segments building the TS, each segment is associated with one text unit.
+* ```replaced_segments```: List of replaced segments of the TS (only relevant for REPL transformations).
 
 ## ```class Textunit``` (immutable)
 
 Represents an immutable text unit.
 
 **Fields:**
-- `tu_type`: Type of the text unit.
+- `type`: Type of the text unit.
 - `text`: Text content.
 - `state`: State of the text unit in the pipeline.
 - `startpos`: Start position in the text.
@@ -110,7 +110,7 @@ Represents a mutable builder for creating or modifying `Textunit` instances.
 - `startpos`: Start position.
 - `endpos`: End position.
 - `ts`: Segment of the TS associated with the given text unit, if any.
-- `tpsf_id`: Transformation sentence fragment ID.
+- `tpsf_id`: TPSF ID.
 
 **Public Methods:**
 
@@ -132,7 +132,7 @@ Sets the end position.
 
 `set_ts(segment: Segment or None)`
 
-Assigns text unit transforming sequence to the text unit (it is a segment of the TS).
+Assigns the TS segment to the text unit.
 
 `copy_with_text(new_text: str) → Self`
 
@@ -170,7 +170,7 @@ Description:
 * Splits input text into sentences using the NLP model.
 * Transforms the sentences extracted by the NLP model into text units of a corresponding type. All text unit types are listed in the ```class TUTypes``` in the module ```names.py```.
 * Assigns states to text units. All states are listed in the ```class TUStates``` in the module ```names.py```.
-* Assigns TPSF ID to each text unit.
+* Assigns TPSF IDs to text unit.
 * Detects merges and splits of text units.
 * Ensures proper segmentation consistency.
 
@@ -238,7 +238,7 @@ class SegmentDict(TypedDict):
 
 ## ```class TSSegmenter```
 
-The `SegmentFactory` and its specialized subclasses (`DelTSSegmenter` and `ReplTSSegmenter`) are responsible for extracting text units within transforming sequences.
+The `TSSegmenter ` and its specialized subclasses (`DelTSSegmenter` and `ReplTSSegmenter`) are responsible for extracting text units within transforming sequences.
 
 Warnings are raised when:
 * The number of extracted TUs within TS does not match impacted TUs of the TPSF.
@@ -249,7 +249,7 @@ Warnings are raised when:
 - `tpsf_id` — Identifier of the TPSF to which this segmentation belongs.
 - `tpsf_text` — Current text of the TPSF.
 - `ts` — Transforming sequence defining the text change.
-- `sscope` — Sentence scope of the transformation (`SEN`, `IN_SEN`, `CROSS_SEN`, etc.).
+- `sscope` — Sentence scope of the transformation.
 - `textunits` — Current text units in the TPSF.
 - `impacted_tus_prev` — Impacted text units from the previous TPSF.
 - `prev_tpsf_text` — Previous TPSF text (if applicable).
@@ -258,10 +258,10 @@ Warnings are raised when:
   - `TUState.NEW`
   - `TUState.MER`
   - `TUState.SPLIT`
-- `spsfs` — List of text units from `textunits` where `tu_type` is:
+- `spsfs` — List of text units from `textunits` where `type` is:
   - `TUTypes.SEN`
   - `TUTypes.SEC`
-- `impacted_spsfs_prev` — List of previous impacted text units (`impacted_tus_prev`) where `tu_type` is:
+- `impacted_spsfs_prev` — List of previous impacted text units (`impacted_tus_prev`) where `type` is:
   - `TUTypes.SEN`
   - `TUTypes.SEC`
 - `modified_spsfs` — Subset of `spsfs` whose state is one of:
