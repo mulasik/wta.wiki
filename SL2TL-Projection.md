@@ -1,7 +1,5 @@
 # Theoretical Framework
 
-**Projecting Sentence Layer on Transformation Layer**
-
 As a result a projection from ***Sentence Layer*** on ***Transformation Layer***, the ***TPSFs*** and the ***TSs*** are enriched with sentence-related data:
 * the TPSFs are segmented into ***text units*** 
 * the ***sentence-level scope*** of the TSs is defined
