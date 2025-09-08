@@ -15,10 +15,6 @@ The main concepts developed to reflect this transformation are:
 
 See [Key Terms and Their Definitions](https://github.com/mulasik/wta/blob/main/README.md#key-terms-and-their-definitions) for detailed definitions of the terms *text unit*, *sentence* and *sentence candidate*, *sentence interspace* and *paragraph interspace*, *sentence-level scope*, *transforming sequence segment*.
 
-**Projecting Sentence Layer on Burst Layer**
-
-*Planned for future releases.*
-
 # Classes
 
 ## ```class SenTransProjector```
@@ -222,6 +218,24 @@ Converts the segment into a serializable dictionary format.
 Returns a detailed string representation of the segment.
 
 ## `TypedDict TSSegmentDict ` 
+
+## ```class BL2TLProjector```
+
+## ```class BScopeClassifier```
+
+Determine the burst-level scope (```bscope```), based on pauses and the number of pause bursts (*P-Bursts*):
+* ```UNI_PBURST```: The TS starts and ends with a pause above threshold (the transformation builds a *P-Burst*).
+* ```IN_PBURST```: Either preceding or following pause is above threshold.
+* ```CROSS_PBURST```: Transformation spans across two *P-Bursts*.
+* ```MULTI_PBURST```: Transformation spans more than two *P-Bursts*.
+* ```NO_PBURST```: No pause above threshold detected (the transformation is an *R-Burst*).
+* ```UNK```: Unknown scope.
+
+## ```class TSBurst``` (immutable)
+
+## `TypedDict TSBurstDict`
+
+## `class TSBurstFactory`
 
 ```
 class TSSegmentDict(TypedDict):
