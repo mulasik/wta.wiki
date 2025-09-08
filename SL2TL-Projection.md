@@ -5,7 +5,7 @@ As a result a projection from ***Sentence Layer*** on ***Transformation Layer***
 * the ***sentence-level scope*** of the TSs is defined
 * the TS are split into ***segments*** corresponding to text units
 
-The main concepts developed to reflect this transformation are:
+The main concepts developed to reflect this projection are:
 * ***text units*** building the TPSF (***TPSF structure***)
 * ***sentences***, ***sentence candidates***, ***sentence interspaces***, and ***paragraph interspaces*** (subcategories of text units)
 * ***sentence-level scope*** of the TS
