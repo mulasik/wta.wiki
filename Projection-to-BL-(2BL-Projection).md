@@ -1,9 +1,9 @@
 ## Theoretical Framework
 
-Under development.
+*Under development.*
 
 ## Classes
 
-Planned for future releases.
+*Planned for future releases.*
 
 
