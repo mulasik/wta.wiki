@@ -17,7 +17,7 @@ See [Key Terms and Their Definitions](https://github.com/mulasik/wta/blob/main/R
 
 # Classes
 
-## ```class SenTransProjector```
+## ```class SL2TLProjector```
 
 The ```class SenTransProjector``` projects a sentence layer onto a transformation layer. It orchestrates the process of mapping sentence-level structures to transformation-level representations.
 
