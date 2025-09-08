@@ -11,6 +11,6 @@ See [Key Terms and Their Definitions](https://github.com/mulasik/wta/blob/main/R
 
 # Classes
 
-## ```class Spsf``` (@dataclass)
+## ```class Spsf``` (immutable)
 ## ```class SentenceHistoryFactory```
-## ```class SentenceHistory``` (@dataclass)
+## ```class SentenceHistory``` (immutable)
