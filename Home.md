@@ -2,16 +2,16 @@ The Wiki pages provide information on main classes of THEtool and the theoretica
 
 # Preprocessing Step
 
-Go to [Preprocessing Step](https://github.com/mulasik/wta/wiki/Preprocessing-Step) for more details.
+Go to [Preprocessing Step](https://github.com/mulasik/wta/wiki/Preprocessing) for more details.
 
 # Transformation Layer
 
-Go to [Transformation Layer](https://github.com/mulasik/wta/wiki/Transformation-Layer) for more details.
+Go to [Transformation Layer](https://github.com/mulasik/wta/wiki/TL:-Transformation-Layer) for more details.
 
 # Sentence Layer
 
-Go to [Sentence Layer](https://github.com/mulasik/wta/wiki/Sentence-Layer) for more details.
+Go to [Sentence Layer](https://github.com/mulasik/wta/wiki/SL:-Sentence-Layer) for more details.
 
 # Burst Layer
 
-Go to [Burst Layer](https://github.com/mulasik/wta/wiki/Burst-Layer) for more details.
+Go to [Burst Layer](https://github.com/mulasik/wta/wiki/BL:-Burst-Layer) for more details.
