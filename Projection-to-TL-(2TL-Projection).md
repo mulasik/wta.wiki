@@ -15,6 +15,10 @@ The main concepts developed to reflect this transformation are:
 
 See [Key Terms and Their Definitions](https://github.com/mulasik/wta/blob/main/README.md#key-terms-and-their-definitions) for detailed definitions of the terms *text unit*, *sentence* and *sentence candidate*, *sentence interspace* and *paragraph interspace*, *sentence-level scope*, *transforming sequence segment*.
 
+Concepts:
+* ***burst-related scope*** of the TS (```bscope```)
+* list of ***bursts*** or ***burst parts*** which result in the TS (```bursts```)
+
 # Classes
 
 ## ```class SL2TLProjector```
