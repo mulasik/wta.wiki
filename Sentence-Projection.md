@@ -9,8 +9,7 @@ As a result a projection from ***Sentence Layer*** on ***Transformation Layer***
 
 The main concepts developed to reflect this transformation are:
 * ***text units*** building the TPSF (***TPSF structure***)
-* ***sentences*** and ***sentence candidates*** (subcategories of text units)
-* ***sentence interspaces*** and ***paragraph interspaces*** (subcategories of text units)
+* ***sentences***, ***sentence candidates***, ***sentence interspaces***, and ***paragraph interspaces*** (subcategories of text units)
 * ***sentence-level scope*** of the TS
 * ***segments*** building the TS
 
