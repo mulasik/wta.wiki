@@ -6,8 +6,8 @@ Under development...
 
 ### ```class Burst``` (immutable)
 
-Planned for future releases.
+Planned for future releases...
 
 ### ```class BurstFactory```
 
-Planned for future releases.
+Planned for future releases...
