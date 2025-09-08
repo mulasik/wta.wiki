@@ -1,13 +1,13 @@
 ## Theoretical Framework
 
-*Projecting TL on SL*
+**TL2SL Projection**
 
 As a result of projecting TL on SL the text units are enriched with the following information:
 * ***text unit transforming sequence***
 * ***sentence production stage***
 * ***sentence transformation type***
 
-*Projecting BL on SL*
+**BL2SL Projection**
 
 As a result of projecting BL on SL the text units are enriched with the following information:
 * ***burst*** list
