@@ -72,7 +72,7 @@ A dictionary representation of a ```Textunit```  instance.
 
 ```
 class TextUnitDict(TypedDict):
-    tu_type: str
+    type: str
     text: str
     state: str
     startpos: int
@@ -163,7 +163,7 @@ Description:
 
 ## ```class SScopeClassifier```
 
-`SScopeClassifier` is a utility class responsible for classifying the **sentence-level scope (SScope)** of a transforming sequence based on its relationship with impacted text units. It helps determine how a transformation affects surrounding sentences or sentence candidates.
+`SScopeClassifier` is a utility class responsible for classifying the **sentence-level scope** (sscope) of a transforming sequence based on its relationship with impacted text units. It helps determine how a transformation affects surrounding sentences or sentence candidates.
 
 **Public Methods:**
 
@@ -181,12 +181,12 @@ Determines the sentence scope classification of a transformation sequence.
 
 ## ```class TSSegment``` (immutable)
 
-`TSSegment` represents a subsequence extracted from a transformation sequence associated to one text unit.
+`TSSegment` represents a subsequence extracted from a transformation sequence corresponding to one text unit.
 
 **Fields:**
 
 * `text`: Text content of the segment.
-* `segment_type`: Type/category of the segment (e.g., sentence, word, clause).
+* `type`: Type/category of the segment (e.g., sentence, word, clause).
 * `startpos`: Absolute starting position in the source text.
 * `endpos`: Absolute ending position in the source text.
 * `relative_startpos`: Position relative to the transformation sequence start.
@@ -207,7 +207,7 @@ Returns a detailed string representation of the segment.
 ```
 class TSSegmentDict(TypedDict):
     text: str
-    segment_type: str
+    type: str
     startpos: int | None
     endpos: int | None
     relative_startpos: int | None
@@ -218,9 +218,7 @@ class TSSegmentDict(TypedDict):
 
 The `TSSegmenter ` and its specialized subclasses (`DelTSSegmenter` and `ReplTSSegmenter`) are responsible for extracting text units within transforming sequences.
 
-Warnings are raised when:
-* The number of extracted TUs within TS does not match impacted TUs of the TPSF.
-* A cross-sentence or multi-sentence transformation violates expected segmentation rules.
+Warnings are raised when the number of extracted TUs within TS does not match impacted TUs of the TPSF.
 
 **Fields:**
 
