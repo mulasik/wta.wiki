@@ -9,7 +9,7 @@ The main concepts developed to reflect this projection are:
 * ***text units*** building the TPSF (***TPSF structure***)
 * ***sentences***, ***sentence candidates***, ***sentence interspaces***, and ***paragraph interspaces*** (subcategories of text units)
 * ***sentence-level scope*** of the TS
-* ***segments*** building the TS
+* ***segments*** building the TS (***TS structure***)
 
 See [Key Terms and Their Definitions](https://github.com/mulasik/wta/blob/main/README.md#key-terms-and-their-definitions) for detailed definitions of the terms *text unit*, *sentence* and *sentence candidate*, *sentence interspace* and *paragraph interspace*, *sentence-level scope*, *transforming sequence segment*.
 
