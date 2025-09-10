@@ -55,8 +55,6 @@ to_transforming_sequence(
         sscope: str,
         segments: list[Segment],
         replaced_segments: list[Segment],
-        bscope: str,
-        bursts: list[Burst],
         settings: Settings
 ) -> TransformingSequence
 ```
