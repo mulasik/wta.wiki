@@ -55,6 +55,8 @@ to_transforming_sequence(
         sscope: str,
         segments: list[Segment],
         replaced_segments: list[Segment],
+        bscope: str,
+        bursts: list[Burst],
         settings: Settings
 ) -> TransformingSequence
 ```
@@ -154,7 +156,7 @@ Description:
 
 * Combines all editing actions grouped by type to retrieve the TS text.
 * Determines the start and end positions.
-* Retrieves start and end timestamps as well as pauses (if actions are keyboard events).
+* Retrieves start and end timestamps as well as pauses (information available only for keyboard events).
 * Adjusts positions for deletions, midletions, and replacements.
 * Returns a list of fully populated ```TSBuilder``` objects for further processing.
 
@@ -169,9 +171,9 @@ The ```Tpsf class``` represents a TPSF. It encapsulates a single version of text
 * ```ts (TransformingSequence)```: The transforming sequence for this transformation.
 * ```prev_tpsf (Optional[Tpsf])```: Reference to the previous TPSF (if any).
 * ```textunits (list[Textunit])```: Text units building the current text version.
+* ```deleted_textunits (list[Textunit])```: List of deleted text units.
 * ```relevance (bool)```: Indicates whether this TPSF is considered relevant.
 * ```irrelevant_tss_aggregated (tuple[TransformingSequence, ...])```: Aggregated transforming sequences marked as irrelevant.
-* ```deleted_textunits (list[Textunit])```: List of deleted text units.
 * ```final (bool, default: False)```: Whether this is the final transformation operation.
 
 **Public Methods:**
@@ -223,12 +225,12 @@ Generates a list of ```Tpsf``` objects from a list of transforming sequences. Th
 
 Processing Steps:
 
-* Filters out non-relevant TS types (e.g., navigation).
+* Filters out non-relevant TS types.
 * Reconstructs text version after each transformation.
-* Retrieves Text units (TUs) and sentence-related scope using ```SenTransProjector```.
+* Retrieves text units and sentence-related scope using ```SenTransProjector```.
 * Generates a fully populated TransformingSequence object.
 * Determines TPSF relevance.
-* Aggregates irrelevant transforming sequences when necessary.
+* If the given TPSF is relevant, it aggregates transforming sequences from preceding TPSFs classified as irrelevant.
 * Produces a fully populated Tpsf object.
 
 **Public Methods:**
