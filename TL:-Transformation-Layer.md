@@ -190,12 +190,13 @@ A serializable dictionary representation of a Tpsf instance, designed for export
 
 ```
 class TpsfDict(TypedDict):
-    revision_id: int
+    id: int
+    text: str
     prev_tpsf_text: str | None
-    result_text: str
     ts: TSDict
-    textunits: TextUnitsDict
-    deleted_textunits: TextUnitsDict
+    tus: list[TextUnitDict]
+    deleted_tus: list[TextUnitDict]
+    prev_tpsf_tus: list[TextUnitDict]
     relevance: bool
 ```
 
