@@ -6,7 +6,7 @@ The main theoretical concepts building the foundation of the Transformation Laye
 
 * ***transforming sequence*** represented in the code as ```class TransformingSequence```.
 * ***TPSF*** represented in the code as ```class Tpsf```.
-* ***text history*** which is a list of objects of type ```Tpsf ```.
+* ***text history*** which is a list of objects of type ```Tpsf```.
 
 See [Key Terms and Their Definitions](https://github.com/mulasik/wta/blob/main/README.md#key-terms-and-their-definitions) for detailed definitions of the terms *transforming sequence*, *TPSF*, and *text history*.
 
