@@ -132,6 +132,10 @@ Returns a copy with appended text.
 
 Converts the builder to an immutable `Textunit`. Raises `RuntimeError` if required fields are missing.
 
+`__str__() → str`
+
+Returns a human-readable representation of the `TextunitBuilder`.
+
 ## ```class TextunitFactory```
 
 `TextunitFactory` is a factory class for generating and managing **TextUnitBuilder** instances. 
